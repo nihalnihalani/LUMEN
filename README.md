@@ -94,9 +94,4 @@ code with hard WHO safety caps** — the model never writes a dose. Patient data
 stays local unless the user opts into cloud sync; privacy-sensitive encounters
 are pinned on-device.
 
-## Provenance
-Adapted from an earlier Gemma-hackathon project into an edge–cloud Qwen system: the
-model layer, multi-agent/MCP layer, edge↔cloud failover, longitudinal memory,
-triage, Alibaba Cloud deployment, and the Qwen3-VL-4B LoRA are all new.
-
 *Author: Marc Donovici · Apache-2.0*
