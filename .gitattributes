@@ -1,0 +1,21 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+*.py text eol=lf
+*.ts text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.svg text eol=lf
+*.jinja text eol=lf
+*.ipynb text eol=lf
+
+# Only the committed model weights use Git LFS. Training corpora and processed
+# images are NOT committed (regenerated locally; see training/TRAINING_GUIDE.md).
+# The committed FINAL LoRA adapter (training/qwen-vl-4b-lumen-q-final/) ships via LFS.
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+*.gguf filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="Synthetic healthy newborn teaching image">
+  <rect width="320" height="220" fill="#f8f9fa"/>
+  <ellipse cx="160" cy="76" rx="38" ry="42" fill="#c98f72"/>
+  <path d="M112 127c11-29 85-29 96 0l15 55H97z" fill="#c98f72"/>
+  <ellipse cx="146" cy="75" rx="5" ry="4" fill="#3b2a20"/>
+  <ellipse cx="174" cy="75" rx="5" ry="4" fill="#3b2a20"/>
+  <path d="M149 94c8 6 15 6 22 0" fill="none" stroke="#6d3f2b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M91 129c-18 9-30 26-34 45" fill="none" stroke="#c98f72" stroke-width="23" stroke-linecap="round"/>
+  <path d="M229 129c18 9 30 26 34 45" fill="none" stroke="#c98f72" stroke-width="23" stroke-linecap="round"/>
+  <circle cx="160" cy="135" r="8" fill="#7a4d3b"/>
+  <rect x="24" y="22" width="272" height="176" rx="18" fill="none" stroke="#dadce0" stroke-width="2"/>
+</svg>

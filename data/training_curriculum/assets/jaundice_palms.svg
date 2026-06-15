@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="Synthetic severe jaundice teaching image">
+  <rect width="320" height="220" fill="#f8f9fa"/>
+  <ellipse cx="160" cy="70" rx="37" ry="40" fill="#e0b241"/>
+  <path d="M115 119c12-30 78-30 90 0l13 48H102z" fill="#d7a62d"/>
+  <ellipse cx="146" cy="69" rx="5" ry="4" fill="#4f3518"/>
+  <ellipse cx="174" cy="69" rx="5" ry="4" fill="#4f3518"/>
+  <path d="M149 90c8 5 14 5 22 0" fill="none" stroke="#5d3b18" stroke-width="4" stroke-linecap="round"/>
+  <path d="M98 122c-25 21-43 38-58 56" fill="none" stroke="#d7a62d" stroke-width="18" stroke-linecap="round"/>
+  <ellipse cx="39" cy="180" rx="18" ry="12" fill="#f1c45b"/>
+  <path d="M223 122c25 21 43 38 58 56" fill="none" stroke="#d7a62d" stroke-width="18" stroke-linecap="round"/>
+  <ellipse cx="281" cy="180" rx="18" ry="12" fill="#f1c45b"/>
+  <ellipse cx="120" cy="190" rx="23" ry="10" fill="#f1c45b"/>
+  <ellipse cx="202" cy="190" rx="23" ry="10" fill="#f1c45b"/>
+  <rect x="24" y="22" width="272" height="176" rx="18" fill="none" stroke="#dadce0" stroke-width="2"/>
+</svg>

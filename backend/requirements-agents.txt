@@ -1,0 +1,13 @@
+# Optional agent / MCP extras — install on top of requirements.txt to enable the
+# Qwen-Agent runtime and the standalone MCP clinical-skills server. The core
+# backend runs without these (the imports are guarded); they are not needed in
+# the cloud image.
+#
+#   pip install -r requirements.txt -r requirements-agents.txt
+
+# Idiomatic DashScope access (OpenAI-compatible) for ad-hoc scripts.
+openai>=1.54.0
+
+# MCP server (clinical skills) + Qwen-Agent multi-agent runtime.
+mcp>=1.2.0
+qwen-agent>=0.0.30

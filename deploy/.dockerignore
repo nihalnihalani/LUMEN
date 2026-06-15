@@ -1,0 +1,17 @@
+**/__pycache__/
+**/*.pyc
+**/node_modules/
+frontend/dist/
+frontend/.vite/
+models/
+runtime/
+training/
+data/encounters/
+data/offline_queue/
+data/triage_queue/
+data/patient_memory/
+data/training_progress/
+.env
+*.gguf
+*.safetensors
+.git/

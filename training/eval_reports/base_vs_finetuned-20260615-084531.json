@@ -1,0 +1,223 @@
+{
+  "created": "20260615-084531",
+  "n_cases": 10,
+  "by_severity": {
+    "moderate": 2,
+    "normal": 2,
+    "severe": 2,
+    "high": 2,
+    "mild": 2
+  },
+  "runs": {
+    "base": {
+      "summary": {
+        "label": "base",
+        "model": "unsloth/Qwen3-VL-4B-Instruct",
+        "n": 10,
+        "severity_accuracy": 0.0,
+        "traffic_accuracy": 0.1,
+        "parse_rate": 0.8,
+        "severe_recall": 0.0,
+        "severe_total": 4,
+        "severe_missed": 4
+      },
+      "results": [
+        {
+          "image": "assess_Forehead_136_base.jpg",
+          "gt": "moderate",
+          "pred": "normal",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "GREEN",
+          "correct": false,
+          "output": "SEVERITY: normal | TRIAGE: GREEN"
+        },
+        {
+          "image": "njn_normal_108_base.jpg",
+          "gt": "normal",
+          "pred": "mild",
+          "gt_traffic": "GREEN",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "SEVERITY: mild | TRIAGE: YELLOW"
+        },
+        {
+          "image": "njn_normal_411_dim.jpg",
+          "gt": "normal",
+          "pred": "mild",
+          "gt_traffic": "GREEN",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "SEVERITY: mild | TRIAGE: YELLOW"
+        },
+        {
+          "image": "neo_severe_2227_dim.jpg",
+          "gt": "severe",
+          "pred": null,
+          "gt_traffic": "RED",
+          "pred_traffic": null,
+          "correct": false,
+          "output": "SEVERITY: NOT_TESTED | TRIAGE: NOT_TESTED"
+        },
+        {
+          "image": "neo_high_94_bright.jpg",
+          "gt": "high",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "SEVERITY: mild | TRIAGE: YELLOW"
+        },
+        {
+          "image": "njn_jaundice_12_dim.jpg",
+          "gt": "moderate",
+          "pred": "mild",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "SEVERITY: mild | TRIAGE: YELLOW"
+        },
+        {
+          "image": "neo_severe_971_bright.jpg",
+          "gt": "severe",
+          "pred": null,
+          "gt_traffic": "RED",
+          "pred_traffic": null,
+          "correct": false,
+          "output": "SEVERITY: NOT_TESTED | TRIAGE: NOT_TESTED"
+        },
+        {
+          "image": "neo_high_1563_dim.jpg",
+          "gt": "high",
+          "pred": "normal",
+          "gt_traffic": "RED",
+          "pred_traffic": "GREEN",
+          "correct": false,
+          "output": "SEVERITY: normal | TRIAGE: GREEN"
+        },
+        {
+          "image": "neo_mild_365_dim.jpg",
+          "gt": "mild",
+          "pred": "normal",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "GREEN",
+          "correct": false,
+          "output": "SEVERITY: normal | TRIAGE: GREEN"
+        },
+        {
+          "image": "neo_mild_1253_bright.jpg",
+          "gt": "mild",
+          "pred": "normal",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "GREEN",
+          "correct": false,
+          "output": "SEVERITY: normal | TRIAGE: GREEN"
+        }
+      ]
+    },
+    "finetuned": {
+      "summary": {
+        "label": "finetuned",
+        "model": "D:\\Boulot temp\\XX Fini\\Gemma\\Qwen hackathon version\\training\\qwen-vl-4b-lumen-q-merged",
+        "n": 10,
+        "severity_accuracy": 0.5,
+        "traffic_accuracy": 0.3,
+        "parse_rate": 1.0,
+        "severe_recall": 0.0,
+        "severe_total": 4,
+        "severe_missed": 4
+      },
+      "results": [
+        {
+          "image": "assess_Forehead_136_base.jpg",
+          "gt": "moderate",
+          "pred": "mild",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\nGREEN \u2014 No action needed. Reassure mother, schedule routine visit.\n\n## ACTIONS\n1. Reassure mother. Explain that mild jaundice in the first week is common and usually harmless.\n2. Ensure frequent breastfeeding (8-12 times per day) to promote bilirubin excretion.\n3. Protect baby from cold and UV radiation during sun exposure.\n4. Schedule routin"
+        },
+        {
+          "image": "njn_normal_108_base.jpg",
+          "gt": "normal",
+          "pred": "normal",
+          "gt_traffic": "GREEN",
+          "pred_traffic": "RED",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nNo visible jaundice. Skin appears normal color with no yellow discoloration.\n\n## ASSESSMENT\nVisual assessment consistent with normal jaundice.\n\n## CLASSIFICATION\nGREEN \u2014 No action required.\n\n## ACTIONS\n1. No treatment needed. Baby's skin color appears within normal range.\n2. Counsel mother on exclusive breastfeeding (8-12 times per day).\n3. Advise mother on danger signs: return if skin turns yellow.\n4. Schedule routine follow-up visit."
+        },
+        {
+          "image": "njn_normal_411_dim.jpg",
+          "gt": "normal",
+          "pred": "normal",
+          "gt_traffic": "GREEN",
+          "pred_traffic": "RED",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nNo visible jaundice. Skin appears normal color with no yellow discoloration.\n\n## ASSESSMENT\nVisual assessment consistent with normal jaundice.\n\n## CLASSIFICATION\nGREEN \u2014 No action required.\n\n## ACTIONS\n1. No treatment needed. Baby's skin color appears within normal range.\n2. Counsel mother on exclusive breastfeeding (8-12 times per day).\n3. Advise mother on danger signs: return if skin turns yellow.\n4. Schedule routine follow-up visit."
+        },
+        {
+          "image": "neo_severe_2227_dim.jpg",
+          "gt": "severe",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\nGREEN \u2014 No action needed. Reassure mother, schedule routine visit.\n\n## ACTIONS\n1. Reassure mother. Explain that mild jaundice in the first week is common and usually harmless.\n2. Ensure frequent breastfeeding (8-12 times per day) to promote bilirubin excretion.\n3. Place baby in indirect sunlight for short periods (avoid direct sun).\n4. Schedu"
+        },
+        {
+          "image": "neo_high_94_bright.jpg",
+          "gt": "high",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\nGREEN \u2014 No action needed. Reassure mother, schedule routine visit.\n\n## ACTIONS\n1. Reassure mother. Explain that mild jaundice in the first week is common and usually harmless.\n2. Ensure frequent breastfeeding (8-12 times per day) to promote bilirubin excretion.\n3. Protect baby from cold and UV radiation during sun exposure.\n4. Schedule routin"
+        },
+        {
+          "image": "njn_jaundice_12_dim.jpg",
+          "gt": "moderate",
+          "pred": "moderate",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "RED",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 2-3: Yellow discoloration extends from the face to the upper trunk and abdomen.\nLimbs appear less affected. Scleral icterus may be present.\n\n## ASSESSMENT\nVisual assessment consistent with moderate jaundice.\n\n## CLASSIFICATION\n- **Jaundice severity**: Moderate\n- **Infection risk**: Low\n- **Action required**: Monitor, check for progression, refer if needed.\n\n## TOOL CALLS\n- suggest_followup_date(severity=\"treatment\")"
+        },
+        {
+          "image": "neo_severe_971_bright.jpg",
+          "gt": "severe",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\nGREEN \u2014 No action needed. Reassure mother, schedule routine visit.\n\n## ACTIONS\n1. Reassure mother.\n2. Ensure frequent breastfeeding (8-12 times per day) to support bilirubin excretion.\n3. Schedule routine follow-up visit.\n4. Teach mother danger signs: return if jaundice spreads to arms/legs or baby becomes jaundiced at all.\n5. Advise on dange"
+        },
+        {
+          "image": "neo_high_1563_dim.jpg",
+          "gt": "high",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\nGREEN \u2014 No action needed. Reassure mother, schedule routine visit.\n\n## ACTIONS\n1. Reassure mother. Explain that mild jaundice in the first week is common and usually harmless.\n2. Ensure frequent breastfeeding (8-12 times per day) to promote bilirubin excretion.\n3. Place baby in indirect sunlight for short periods (avoid direct sun).\n4. Schedu"
+        },
+        {
+          "image": "neo_mild_365_dim.jpg",
+          "gt": "mild",
+          "pred": "mild",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "YELLOW",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\nGREEN \u2014 No action needed. Reassure mother, schedule routine visit.\n\n## ACTIONS\n1. Reassure mother. Explain that mild jaundice in the first week is common and usually harmless.\n2. Ensure frequent breastfeeding (8-12 times per day) to promote bilirubin excretion.\n3. Place baby in indirect sunlight for short periods (avoid direct sun).\n4. Schedu"
+        },
+        {
+          "image": "neo_mild_1253_bright.jpg",
+          "gt": "mild",
+          "pred": "mild",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "YELLOW",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\nGREEN \u2014 No action needed. Reassure mother, schedule routine visit.\n\n## ACTIONS\n1. Reassure mother.\n2. Ensure frequent breastfeeding (8-12 times per day) to support liver clearance.\n3. Schedule routine follow-up visit.\n4. Teach mother danger signs: return if jaundice appears on body, baby stops feeding, or baby's skin turns deep yellow.\n\n## TO"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Core backend — everything main.py needs to run (cloud + local routing, agents
+# orchestrator, ensemble, memory, triage, OSS sync). Lean enough for the
+# Function Compute image. Optional agent/MCP extras live in requirements-agents.txt.
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+httpx==0.27.0
+python-multipart==0.0.9
+pydantic>=2.10.1,<3            # >=2.10.1 keeps it compatible with the agents extras
+requests==2.32.3
+python-dotenv==1.0.1
+
+# ── ML ensemble (calibrated gradient-boosted heads fused with the Qwen reasoner) ──
+lightgbm==4.6.0
+numpy==2.2.6
+Pillow==11.0.0
+
+# ── Alibaba Cloud OSS (encounter sync — proof of deployment) ──
+oss2==2.18.4

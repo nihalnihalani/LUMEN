@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUMEN Edge — Supervisor Triage</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0; font-family: system-ui, sans-serif; background: #0b0e11; color: #e8eaed;
+      }
+      header {
+        padding: 16px 20px; border-bottom: 1px solid #2a2f36; display: flex;
+        align-items: baseline; gap: 14px;
+      }
+      header h1 { font-size: 18px; margin: 0; }
+      header .stats { color: #aeb4bd; font-size: 13px; }
+      main { padding: 16px 20px; max-width: 920px; }
+      .item {
+        border: 1px solid #2a2f36; border-radius: 10px; padding: 14px; margin-bottom: 12px;
+        background: #101418;
+      }
+      .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+      .RED { background: #3a1213; color: #ff6b6b; }
+      .YELLOW { background: #3a3211; color: #ffd25e; }
+      .muted { color: #9aa0a8; font-size: 12px; }
+      .signs { margin: 8px 0; font-size: 13px; }
+      .summary { color: #c4c9d0; font-size: 12px; white-space: pre-wrap; margin-top: 6px;
+        max-height: 110px; overflow: auto; border-left: 2px solid #2a2f36; padding-left: 8px; }
+      button { background: #1a73e8; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px;
+        cursor: pointer; font-size: 13px; }
+      button.secondary { background: #2a2f36; }
+      input { background: #0b0e11; border: 1px solid #2a2f36; color: #e8eaed; border-radius: 6px;
+        padding: 5px 8px; font-size: 13px; }
+      .empty { color: #9aa0a8; padding: 40px 0; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>LUMEN Edge · Supervisor Triage</h1>
+      <span class="stats" id="stats"></span>
+      <span class="muted" style="margin-left:auto">human-in-the-loop sign-off</span>
+    </header>
+    <main>
+      <div class="row" style="margin-bottom:12px">
+        <label class="muted">Supervisor</label>
+        <input id="supervisor" placeholder="your name" value="supervisor" />
+        <button class="secondary" id="refresh">Refresh</button>
+      </div>
+      <div id="queue"></div>
+    </main>
+    <script type="module" src="/src/supervisor.ts"></script>
+  </body>
+</html>

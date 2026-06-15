@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="Synthetic newborn jaundice teaching image">
+  <rect width="320" height="220" fill="#f8f9fa"/>
+  <ellipse cx="160" cy="76" rx="39" ry="43" fill="#f1c45b"/>
+  <path d="M112 126c10-31 86-31 96 0l16 56H96z" fill="#e7b94c"/>
+  <ellipse cx="145" cy="74" rx="5" ry="4" fill="#5f4320"/>
+  <ellipse cx="175" cy="74" rx="5" ry="4" fill="#5f4320"/>
+  <path d="M149 94c8 6 16 6 24 0" fill="none" stroke="#6f4c23" stroke-width="4" stroke-linecap="round"/>
+  <path d="M92 128c-20 10-32 28-36 49" fill="none" stroke="#e7b94c" stroke-width="24" stroke-linecap="round"/>
+  <path d="M228 128c20 10 32 28 36 49" fill="none" stroke="#e7b94c" stroke-width="24" stroke-linecap="round"/>
+  <rect x="24" y="22" width="272" height="176" rx="18" fill="none" stroke="#dadce0" stroke-width="2"/>
+  <path d="M76 181h168" stroke="#dadce0" stroke-width="2" stroke-linecap="round"/>
+</svg>

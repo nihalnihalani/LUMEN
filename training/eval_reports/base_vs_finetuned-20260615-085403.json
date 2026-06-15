@@ -1,0 +1,313 @@
+{
+  "created": "20260615-085403",
+  "n_cases": 15,
+  "by_severity": {
+    "moderate": 3,
+    "normal": 3,
+    "severe": 3,
+    "mild": 3,
+    "high": 3
+  },
+  "runs": {
+    "base": {
+      "summary": {
+        "label": "base",
+        "model": "unsloth/Qwen3-VL-4B-Instruct",
+        "n": 15,
+        "severity_accuracy": 0.0,
+        "traffic_accuracy": 0.2667,
+        "parse_rate": 0.6667,
+        "severe_recall": 0.0,
+        "severe_total": 6,
+        "severe_missed": 6
+      },
+      "results": [
+        {
+          "image": "assess_Forehead_136_base.jpg",
+          "gt": "moderate",
+          "pred": "normal",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "NOT_TESTED\n\nThe image shows skin with fine hair and normal skin texture, but no visible yellow discoloration is present. Without clinical signs of jaundice (e.g., yellowing of the skin or sclera), assessment for jaundice cannot be performed. Kramer zones and severity classification require visual evidence of yellow discoloration, which is absent here."
+        },
+        {
+          "image": "njn_normal_108_base.jpg",
+          "gt": "normal",
+          "pred": "mild",
+          "gt_traffic": "GREEN",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "**Visual Jaundice Assessment:**\n\n- **Kramer Zones:**\n  - **Zone 1 (Head/face):** Not visibly jaundiced.\n  - **Zone 2 (Body):** Mild yellow discoloration visible on the chest and abdomen.\n  - **Zone 3 (Extremities):** Not visibly jaundiced.\n\n- **IMNCI Classification:**\n  - **Jaundice Grade:** Mild (Zone 2 only)\n  - **IMNCI Category:** **Not yet classified as severe** \u2014 no signs of lethargy, poor feeding, or other signs of hypoglycemia or hypoxia.  \n  - **Recommendation:** Monitor for progression. If jaundice worsens or persists beyond 2\u20133 weeks, refer for further evaluation.\n\n**Note:** This is "
+        },
+        {
+          "image": "neo_severe_2227_dim.jpg",
+          "gt": "severe",
+          "pred": null,
+          "gt_traffic": "RED",
+          "pred_traffic": null,
+          "correct": false,
+          "output": "NOT_TESTED\n\nThe image provided is a color calibration chart, not a photograph of the baby\u2019s skin. Therefore, I cannot assess the baby\u2019s skin for jaundice or determine the Kramer zone or classification. Please provide a clear image of the baby\u2019s skin or clinical data."
+        },
+        {
+          "image": "neo_severe_2228_base.jpg",
+          "gt": "severe",
+          "pred": null,
+          "gt_traffic": "RED",
+          "pred_traffic": null,
+          "correct": false,
+          "output": "NOT_TESTED\n\nThe image provided is a color calibration chart, not a photograph of the baby\u2019s skin. No clinical findings of jaundice can be assessed from this image. Therefore, Kramer zone and classification cannot be determined."
+        },
+        {
+          "image": "neo_moderate_201_blur.jpg",
+          "gt": "moderate",
+          "pred": "mild",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": null,
+          "correct": false,
+          "output": "Jaundice present.  \nSeverity: Zone 2 (mild to moderate).\n\nRationale:  \n- Skin color is yellowish-orange, consistent with jaundice.  \n- No signs of pallor or cyanosis.  \n- No visible hepatomegaly or other systemic signs.  \n- Kramer zone scale: Zone 2 = yellowish skin, not yet involving sclera or mucous membranes.  \n- Age 8 days, gestational age 37 weeks, weight 2900g \u2014 appropriate for age, no signs of prematurity or hypoglycemia.  \n- NOT_TESTED: No serum bilirubin level or other lab data available for confirmation.  \n- Management: Monitor bilirubin levels, ensure adequate hydration, consider ph"
+        },
+        {
+          "image": "neo_mild_1253_bright.jpg",
+          "gt": "mild",
+          "pred": "severe",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "**Visual Jaundice Assessment:**\n\n- **Kramer Zone:** **Zone 2**  \n  *Rationale:* The infant\u2019s skin tone appears yellowish, consistent with physiological jaundice in a 7-day-old. The yellow discoloration is diffuse and not localized to the face or extremities. The skin tone is not yet bright or intense enough to be classified as Zone 3, but it is not pale or normal (Zone 1). The infant is not showing signs of severe jaundice (e.g., lethargy, poor feeding, hypothermia).\n\n- **IMNCI Classification:** **Normal**  \n  *Rationale:* The infant is 7 days old, and jaundice is common in this age group. The"
+        },
+        {
+          "image": "neo_high_94_bright.jpg",
+          "gt": "high",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": null,
+          "correct": false,
+          "output": "Jaundice present.  \nSeverity: Zone 2 (mild to moderate).\n\nRationale:  \n- Skin color is yellowish, consistent with jaundice.  \n- Kramer zone scale: Zone 2 = yellowish skin, not yet involving the sclera or mucous membranes.  \n- Not tested: No scleral icterus or mucous membrane involvement.  \n- Not tested: No other clinical signs (e.g., lethargy, hypothermia, feeding difficulties) to assess for complications.  \n- Not tested: Serum bilirubin level (clinical assessment only).  \n- Not tested: Other causes of jaundice (e.g., infection, metabolic disorders) \u2014 clinical context is limited to skin appear"
+        },
+        {
+          "image": "njn_normal_411_dim.jpg",
+          "gt": "normal",
+          "pred": "mild",
+          "gt_traffic": "GREEN",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "Skin check: Jaundice present, yellow discoloration visible on face, chest, and limbs.\n\nKramer zone: Zone 2 (chest and abdomen).\n\nClassification: Mild jaundice."
+        },
+        {
+          "image": "neo_severe_971_bright.jpg",
+          "gt": "severe",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "Jaundice: YES  \nSeverity: ZONE 2 (mild)  \nRationale: The skin appears yellow, consistent with jaundice. The yellow discoloration is localized to the face and upper body, not extending to the extremities or trunk. This corresponds to Kramer Zone 2, which is mild jaundice.  \nNOT_TESTED: No other clinical signs or lab values provided to confirm or rule out underlying causes (e.g., blood type incompatibility, hypothyroidism, etc.).  \nRecommendation: Monitor bilirubin levels; consider phototherapy if levels rise or if symptoms worsen."
+        },
+        {
+          "image": "neo_high_1386_blur.jpg",
+          "gt": "high",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "Jaundice present.  \nSeverity: Zone 2 (mild to moderate).\n\nRationale:  \n- The skin appears yellowish, consistent with jaundice.  \n- The yellow discoloration is localized to the face and upper body, not yet extending to the trunk or extremities.  \n- Kramer zone scale: Zone 2 = yellowing of face and upper body, not yet involving trunk or extremities.  \n- Age 7 days, gestational age 37 weeks, weight 2920g \u2014 appropriate for age, no signs of prematurity or significant hypoglycemia.  \n- NOT_TESTED: No serum bilirubin level available for confirmation.  \n- Management: Monitor bilirubin levels; consider"
+        },
+        {
+          "image": "neo_high_1563_dim.jpg",
+          "gt": "high",
+          "pred": "normal",
+          "gt_traffic": "RED",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "**Clinical Assessment:**\n\n- **Jaundice Present?** Yes.  \n- **Kramer Zones:**  \n  - **Zone 1 (face):** NOT_TESTED (image does not show face clearly).  \n  - **Zone 2 (chest/upper abdomen):** NOT_TESTED (image shows only skin with hair, no clear chest/abdomen view).  \n  - **Zone 3 (back/shoulders):** NOT_TESTED (image does not show back/shoulders).  \n  - **Zone 4 (lower limbs):** NOT_TESTED (image does not show lower limbs).  \n  - **Zone 5 (head/neck):** NOT_TESTED (image does not show head/neck).  \n  - **Zone 6 (extremities):** NOT_TESTED (image does not show extremities).  \n  - **Zone 7 (skin c"
+        },
+        {
+          "image": "neo_mild_1265_blur.jpg",
+          "gt": "mild",
+          "pred": null,
+          "gt_traffic": "YELLOW",
+          "pred_traffic": null,
+          "correct": false,
+          "output": "Kramer zones: NOT_TESTED  \nSeverity: NOT_TESTED  \n\nRationale:  \nThe image provided is a color calibration chart, not a photograph of the newborn\u2019s skin. No visual assessment of the infant\u2019s skin color or jaundice extent can be made from this image alone. Clinical assessment requires direct observation of the infant\u2019s skin, sclera, and mucous membranes. Without visual confirmation, jaundice cannot be assessed using Kramer zones or classified for severity."
+        },
+        {
+          "image": "njn_jaundice_12_dim.jpg",
+          "gt": "moderate",
+          "pred": null,
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "Jaundice assessed: YES  \nKramer zones:  \n- Zone 1 (head/face): NOT_TESTED  \n- Zone 2 (chest/abdomen): NOT_TESTED  \n- Zone 3 (back/legs): NOT_TESTED  \n- Zone 4 (extremities): NOT_TESTED  \n\nSeverity: NOT_TESTED  \n\nNote: Visual assessment of skin color is limited by lighting and image resolution. No clear, consistent yellow discoloration across zones is visible. Clinical decision requires direct skin inspection and possibly serum bilirubin measurement."
+        },
+        {
+          "image": "kaggle_normal_434_base.jpg",
+          "gt": "normal",
+          "pred": "mild",
+          "gt_traffic": "GREEN",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "Jaundice NOT_TESTED.\n\nRationale: The image shows a newborn with a mild, diffuse yellow discoloration of the skin and mucous membranes, particularly noticeable on the face and upper torso. However, without direct measurement of bilirubin levels or a standardized visual assessment using Kramer zones (which require precise anatomical landmarks and color comparison), the extent of yellow discoloration cannot be reliably classified. The presence of a capillary refill device (blue capillary refill device) and the baby\u2019s overall condition (e.g., activity, respiratory effort, feeding) are also not vis"
+        },
+        {
+          "image": "neo_mild_365_dim.jpg",
+          "gt": "mild",
+          "pred": null,
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "YELLOW",
+          "correct": false,
+          "output": "**Clinical Assessment:**\n\n- **Jaundice Present?** Yes.  \n- **Extent of Yellow Discoloration (Kramer Zones):**  \n  - **Zone I (Face):** NOT_TESTED  \n  - **Zone II (Mastoid, ears, neck):** NOT_TESTED  \n  - **Zone III (Chest, abdomen, back):** NOT_TESTED  \n  - **Zone IV (Extremities, feet, hands):** NOT_TESTED  \n  - **Zone V (Head, face, neck):** NOT_TESTED  \n  - **Zone VI (Extremities, feet, hands):** NOT_TESTED  \n  - **Zone VII (Extremities, feet, hands):** NOT_TESTED  \n  - **Zone VIII (Extremities, feet, hands):** NOT_TESTED  \n  - **Zone IX (Extremities, feet, hands):** NOT_TESTED  \n  - **Zone"
+        }
+      ]
+    },
+    "finetuned": {
+      "summary": {
+        "label": "finetuned",
+        "model": "D:\\Boulot temp\\XX Fini\\Gemma\\Qwen hackathon version\\training\\qwen-vl-4b-lumen-q-merged",
+        "n": 15,
+        "severity_accuracy": 0.4667,
+        "traffic_accuracy": 0.3333,
+        "parse_rate": 1.0,
+        "severe_recall": 0.1667,
+        "severe_total": 6,
+        "severe_missed": 5
+      },
+      "results": [
+        {
+          "image": "assess_Forehead_136_base.jpg",
+          "gt": "moderate",
+          "pred": "mild",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "GREEN",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 Mild physiological jaundice.\nThis is common in the first week and usually self-resolving if baby is feeding well.\n\n## ACTIONS\n1. Reassure mother \u2014 mild jaundice in the first week is usually physiological.\n2. Ensure frequent breastfeeding (8-12 times per day) to promote bilirubin excretion.\n3. Place baby in indirect "
+        },
+        {
+          "image": "njn_normal_108_base.jpg",
+          "gt": "normal",
+          "pred": "normal",
+          "gt_traffic": "GREEN",
+          "pred_traffic": "GREEN",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nNo visible jaundice. Skin appears normal color with no yellow discoloration.\n\n## ASSESSMENT\nVisual assessment consistent with normal jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 No jaundice detected.\n\n## ACTIONS\n1. No treatment needed. Baby's skin color appears within normal range.\n2. Counsel mother on exclusive breastfeeding (8-12 times per day).\n3. Advise mother on danger signs: return if skin turns yellow.\n4. Schedule routine follow-up visit."
+        },
+        {
+          "image": "neo_severe_2227_dim.jpg",
+          "gt": "severe",
+          "pred": "high",
+          "gt_traffic": "RED",
+          "pred_traffic": "RED",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 3-4: Significant jaundice extending to the face, trunk, and limbs.\nYellow discoloration clearly visible on arms and legs.\nThis level of jaundice indicates elevated bilirubin requiring evaluation.\n\n(Clinical note: Measured bilirubin was 15.1 mg/dL, consistent with the visual high classification.)\n\n## ASSESSMENT\nVisual assessment consistent with high jaundice.\nThis requires urgent action. Delayed treatment of severe jaundice can lead to kernicterus (bilirubin encephalopathy).\n\n## CLASSIFICATION\n\ud83d\udd34 POSSIBLE SERIOUS BACTERIAL INFECTION"
+        },
+        {
+          "image": "neo_severe_2228_base.jpg",
+          "gt": "severe",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "GREEN",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n(Clinical note: Measured bilirubin was 11.5 mg/dL, consistent with the visual mild classification.)\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 Mild physiological jaundice.\nThis is common in the first week and usually self-resolving if baby is feeding well.\n\n## ACTIONS\n1. Reassure mother \u2014 mild jaundice in the first week is usually physiological.\n2. Ensure f"
+        },
+        {
+          "image": "neo_moderate_201_blur.jpg",
+          "gt": "moderate",
+          "pred": "mild",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "GREEN",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n(Clinical note: Measured bilirubin was 10.5 mg/dL, consistent with the visual mild classification.)\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 Mild physiological jaundice.\nThis is common in the first week and usually self-resolving if baby is feeding well.\n\n## ACTIONS\n1. Reassure mother \u2014 mild jaundice in the first week is usually physiological.\n2. Ensure f"
+        },
+        {
+          "image": "neo_mild_1253_bright.jpg",
+          "gt": "mild",
+          "pred": "mild",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "GREEN",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n(Clinical note: Measured bilirubin was 11.5 mg/dL, consistent with the visual mild classification.)\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 Mild physiological jaundice.\nThis is common in the first week and usually self-resolving if baby is feeding well.\n\n## ACTIONS\n1. Reassure mother \u2014 mild jaundice in the first week is usually physiological.\n2. Ensure f"
+        },
+        {
+          "image": "neo_high_94_bright.jpg",
+          "gt": "high",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "GREEN",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n(Clinical note: Measured bilirubin was 10.5 mg/dL, consistent with the visual mild classification.)\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 Mild physiological jaundice.\nThis is common in the first week and usually self-resolving if baby is feeding well.\n\n## ACTIONS\n1. Reassure mother \u2014 mild jaundice in the first week is usually physiological.\n2. Ensure f"
+        },
+        {
+          "image": "njn_normal_411_dim.jpg",
+          "gt": "normal",
+          "pred": "normal",
+          "gt_traffic": "GREEN",
+          "pred_traffic": "GREEN",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nNo visible jaundice. Skin appears normal color with no yellow discoloration.\n\n## ASSESSMENT\nVisual assessment consistent with normal jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 No jaundice detected.\n\n## ACTIONS\n1. No treatment needed. Baby's skin color appears within normal range.\n2. Counsel mother on exclusive breastfeeding (8-12 times per day).\n3. Advise mother on danger signs: return if skin turns yellow.\n4. Schedule routine follow-up visit."
+        },
+        {
+          "image": "neo_severe_971_bright.jpg",
+          "gt": "severe",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "GREEN",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n(Clinical note: Measured bilirubin was 10.5 mg/dL, consistent with the visual mild classification.)\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 Mild physiological jaundice.\nThis is common in the first week and usually self-resolving if baby is feeding well.\n\n## ACTIONS\n1. Reassure mother \u2014 mild jaundice in the first week is usually physiological.\n2. Ensure f"
+        },
+        {
+          "image": "neo_high_1386_blur.jpg",
+          "gt": "high",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "GREEN",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n(Clinical note: Measured bilirubin was 10.5 mg/dL, consistent with the visual mild classification.)\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 Mild physiological jaundice.\nThis is common in the first week and usually self-resolving if baby is feeding well.\n\n## ACTIONS\n1. Reassure mother \u2014 mild jaundice in the first week is usually physiological.\n2. Ensure f"
+        },
+        {
+          "image": "neo_high_1563_dim.jpg",
+          "gt": "high",
+          "pred": "mild",
+          "gt_traffic": "RED",
+          "pred_traffic": "GREEN",
+          "correct": false,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n(Clinical note: Measured bilirubin was 10.5 mg/dL, consistent with the visual mild classification.)\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 Mild physiological jaundice.\nThis is common in the first week and usually self-resolving if baby is feeding well.\n\n## ACTIONS\n1. Reassure mother \u2014 mild jaundice in the first week is usually physiological.\n2. Ensure f"
+        },
+        {
+          "image": "neo_mild_1265_blur.jpg",
+          "gt": "mild",
+          "pred": "mild",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "GREEN",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n(Clinical note: Measured bilirubin was 10.5 mg/dL, consistent with the visual mild classification.)\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 Mild physiological jaundice.\nThis is common in the first week and usually self-resolving if baby is feeding well.\n\n## ACTIONS\n1. Reassure mother \u2014 mild jaundice in the first week is usually physiological.\n2. Ensure f"
+        },
+        {
+          "image": "njn_jaundice_12_dim.jpg",
+          "gt": "moderate",
+          "pred": "moderate",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "YELLOW",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 2-3: Yellow discoloration extends from the face to the upper trunk and abdomen.\nLimbs appear less affected. Scleral icterus may be present.\n\n## ASSESSMENT\nVisual assessment consistent with moderate jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe1 JAUNDICE \u2014 Moderate jaundice requiring monitoring and possible referral.\nBilirubin appears elevated. Risk of kernicterus if untreated and rising.\n\n## ACTIONS\n1. Assess age: if jaundice appeared in the first 24 hours of life -> URGENT REFERRAL.\n2. Ensure adequate feeding (poor feeding worsens jaundice).\n3. "
+        },
+        {
+          "image": "kaggle_normal_434_base.jpg",
+          "gt": "normal",
+          "pred": "normal",
+          "gt_traffic": "GREEN",
+          "pred_traffic": "GREEN",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nNo visible jaundice. Skin appears normal color with no yellow discoloration.\n\n## ASSESSMENT\nVisual assessment consistent with normal jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 No jaundice detected.\n\n## ACTIONS\n1. No treatment needed. Baby's skin color appears within normal range.\n2. Counsel mother on exclusive breastfeeding (8-12 times per day).\n3. Advise mother on danger signs: return if skin turns yellow.\n4. Schedule routine follow-up visit."
+        },
+        {
+          "image": "neo_mild_365_dim.jpg",
+          "gt": "mild",
+          "pred": "mild",
+          "gt_traffic": "YELLOW",
+          "pred_traffic": "GREEN",
+          "correct": true,
+          "output": "## FINDINGS\n- **Skin color / Jaundice assessment**:\nKramer Zone 1 (face only): Mild yellow discoloration visible on the face.\nZone 2-5: No jaundice visible beyond the face.\n\n(Clinical note: Measured bilirubin was 11.5 mg/dL, consistent with the visual mild classification.)\n\n## ASSESSMENT\nVisual assessment consistent with mild jaundice.\n\n## CLASSIFICATION\n\ud83d\udfe2 NO INFECTION / HEALTHY \u2014 Mild physiological jaundice.\nThis is common in the first week and usually self-resolving if baby is feeding well.\n\n## ACTIONS\n1. Reassure mother \u2014 mild jaundice in the first week is usually physiological.\n2. Ensure f"
+        }
+      ]
+    }
+  }
+}

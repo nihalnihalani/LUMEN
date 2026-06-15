@@ -1,0 +1,83 @@
+# ════════════════════════════════════════════════════════════════
+# LUMEN Edge — .gitignore
+# ════════════════════════════════════════════════════════════════
+
+# ── Secrets / environment ──
+.env
+.env.local
+.env.production
+*.key
+secrets/
+
+# ── Large model weights (downloaded or built locally; not committed) ──
+# The fine-tuned 16-bit merges and the deployed GGUFs are large + regenerable.
+# The small FINAL LoRA adapter under training/ IS committed (via Git LFS) as the
+# audit/training trace — see .gitattributes.
+*.gguf
+*.mmproj
+*.bin
+*.pt
+*.pth
+*.onnx
+*.task
+*.litertlm
+
+# ── Training: intermediates and large mirrors (keep scripts + eval_reports +
+#    the final adapter) ──
+training/qwen-vl-*-merged/
+training/qwen-vl-*-checkpoints/
+training/qwen-vl-*-stage1/
+training/_deps/
+training/_logs/
+training/gguf_exports/
+training/unsloth_compiled_cache/
+training/processed_vision_data/
+training/raw_datasets/
+training/*.jsonl
+training/*.tmp
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.hf_cache/
+.cache/
+*.egg-info/
+
+# ── Node / frontend build ──
+node_modules/
+dist/
+.vite/
+frontend/dist/
+
+# ── Patient data / runtime state (never upload PII) ──
+data/encounters/
+data/index.json
+data/offline_queue/
+data/triage_queue/
+data/patient_memory/
+data/training_progress/
+backend/triage/queue_store/
+
+# ── Android / Gradle / native build (if present) ──
+.gradle/
+build/
+.cxx/
+.externalNativeBuild/
+*.so
+*.apk
+*.aab
+local.properties
+
+# ── OS / IDE ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Logs (committed eval reports under training/eval_reports/ stay) ──
+*.log

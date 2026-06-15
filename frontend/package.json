@@ -1,0 +1,21 @@
+{
+  "name": "lumen-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "LUMEN Edge — Lifesaving Universal Monitoring for Every Newborn",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@capacitor/camera": "^6.1.0",
+    "@capacitor/core": "^6.1.0",
+    "@capacitor/filesystem": "^6.0.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.7.0",
+    "vite": "^6.0.0"
+  }
+}

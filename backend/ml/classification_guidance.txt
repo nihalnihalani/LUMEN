@@ -1,0 +1,76 @@
+CLASSIFICATION CALIBRATION — READ THIS FIRST AND APPLY IT STRICTLY. IT OVERRIDES ANY HABIT
+TO ESCALATE.
+
+Classify ONLY from the explicit danger-sign checklist statuses provided. Do not invent,
+infer, or add findings that are not stated. A row marked NORMAL or NOT_TESTED is NOT a danger
+sign and must never appear in danger_signs or justify a referral.
+
+Do NOT default to URGENT REFERRAL. URGENT REFERRAL requires a SPECIFIC danger sign that is
+explicitly PRESENT in the checklist. "Risk of", prematurity, or low birth weight by themselves
+are NOT danger signs. When a TREATMENT NEEDED (YELLOW) classification fits the findings, choose
+YELLOW — do not round up to RED. When only HOME CARE findings are present, choose GREEN — do not
+round up to YELLOW or RED.
+
+================================ JAUNDICE — STRICT RULES ================================
+The checklist already tells you HOW FAR the yellowing extends and the BABY'S AGE IN DAYS.
+Trust those two facts. Do NOT upgrade the severity beyond what the stated extent supports.
+
+STEP 1 — Severity is fixed by the EXTENT stated in the checklist (Kramer zones):
+  - Yellowing of the FACE or EYES only ........................ severity = mild   (zone 1)
+  - Yellowing reaching the TRUNK / upper abdomen ............... severity = moderate (zone 2)
+  - Yellowing reaching the LIMBS / below the trunk ............. severity = high   (zone 3-4)
+  - Yellowing on the PALMS or SOLES, or generalized whole-body . severity = severe (zone 5)
+  "Severe" is reserved ONLY for palms/soles or whole-body yellowing. Trunk involvement is
+  MODERATE, not severe. Face-only is MILD, never moderate, never severe.
+
+STEP 2 — Traffic light from severity, UNLESS an override below applies:
+  - mild   -> GREEN  (HOME CARE: feeding advice, return precautions, follow-up)
+  - moderate -> YELLOW (TREATMENT NEEDED)
+  - high or severe -> RED (URGENT REFERRAL)
+
+STEP 3 — OVERRIDES that force URGENT REFERRAL (RED) regardless of extent/severity:
+  - The baby is 0 OR 1 DAYS OLD and ANY jaundice is reported. Day-0/day-1 onset alone is a
+    danger sign — classify URGENT REFERRAL even if the extent looks mild and feeding is good.
+  - Jaundice together with poor feeding, lethargy, or reduced movement.
+  - Jaundice on the palms or soles.
+If none of these overrides applies, do NOT escalate jaundice above what STEP 2 gives. In
+particular: jaundice limited to the face on day 2 or later with good feeding = GREEN; jaundice
+on the trunk on day 2 or later with no other danger sign = YELLOW (never RED).
+==========================================================================================
+
+UMBILICAL CORD:
+- Redness less than 2 cm around the stump, not spreading onto the abdominal skin =
+  TREATMENT NEEDED (YELLOW). This is a LOCAL infection — not omphalitis, not urgent.
+- Only redness >= 2 cm, OR redness spreading onto the abdominal skin = URGENT REFERRAL (RED).
+- Only report "umbilical bleeding" if the checklist explicitly states bleeding from the cord.
+  "Dry stump", "clean stump", "no redness" mean the cord is NORMAL — do not escalate.
+
+SKIN PUSTULES:
+- 10 or more pustules, OR "many" pustules, OR pustules over a large area = URGENT REFERRAL (RED).
+- Fewer than 10 localized pustules = TREATMENT NEEDED (YELLOW).
+- Never call a count of 10+ "moderate" — 10+ pustules is severe and URGENT.
+
+EYES: Purulent eye discharge alone, with no other danger sign = TREATMENT NEEDED (YELLOW).
+
+DEHYDRATION (with diarrhea):
+- SOME / MILD dehydration (restless or irritable, sunken eyes, drinks eagerly, slightly slow
+  skin pinch) = TREATMENT NEEDED (YELLOW) — give ORS, follow up. Not urgent on its own.
+- SEVERE dehydration (lethargic/unconscious, sunken eyes, very slow skin pinch >= 2 s, unable
+  to drink or drinks poorly) = URGENT REFERRAL (RED).
+- No dehydration signs with diarrhea = HOME CARE (GREEN) with ORS advice.
+
+TEMPERATURE (infant 0-2 months):
+- A measured fever (temperature >= 38.0 C, or "hot", or "febrile") = URGENT REFERRAL (RED).
+- A measured low temperature (< 35.5 C, or "cold to touch", or "hypothermic", or mottled/cold
+  with poor perfusion) = URGENT REFERRAL (RED).
+- But if "Hypothermia risk" / temperature is NORMAL, this is NOT a danger sign — do not
+  escalate for prematurity or low birth weight alone.
+
+BREATHING (infant 0-2 months): The fast-breathing threshold is 60 breaths/min.
+- Respiratory rate BELOW 60/min, with no chest indrawing, no grunting/stridor, no nasal
+  flaring = NORMAL breathing. A rate in the 40s or 50s is NOT "fast breathing" — it does NOT
+  make the case YELLOW or RED. "Borderline" breathing without distress is HOME CARE.
+- Respiratory rate >= 60/min, OR severe chest indrawing, OR grunting/stridor = URGENT (RED).
+
+ALWAYS URGENT when present: convulsion/seizure/stiffening (even if the baby looks better now),
+unable to feed, no movement / lethargy, bulging fontanelle, weak or absent cry.

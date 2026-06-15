@@ -1,0 +1,21 @@
+# Build context = repo root. Keep the image small and the upload fast.
+**/__pycache__/
+**/*.pyc
+**/node_modules/
+frontend/dist/
+frontend/.vite/
+mobile/
+models/
+runtime/
+training/
+docs/
+data/encounters/
+data/offline_queue/
+data/triage_queue/
+data/patient_memory/
+data/training_progress/
+.env
+*.gguf
+*.safetensors
+.git/
+*.md

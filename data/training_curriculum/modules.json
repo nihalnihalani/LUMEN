@@ -1,0 +1,561 @@
+{
+  "version": "1.0",
+  "modules": [
+    {
+      "id": "visual-spotter",
+      "icon": "visibility",
+      "title": {
+        "en": "Visual Spotter",
+        "fr": "Reconnaissance visuelle",
+        "sw": "Utambuzi wa picha"
+      },
+      "description": {
+        "en": "Practice recognizing jaundice, omphalitis, color danger signs, and skin-tone robust cues.",
+        "fr": "S entrainer a reconnaitre ictere, omphalite, signes de couleur et indices fiables sur peau foncee.",
+        "sw": "Jizoeze kutambua manjano, maambukizi ya kitovu, rangi hatari, na dalili kwenye ngozi tofauti."
+      },
+      "cases": [
+        {
+          "id": "jaundice-zone-3",
+          "type": "visual_single_choice",
+          "title": {
+            "en": "Yellow trunk on day 5",
+            "fr": "Tronc jaune au jour 5",
+            "sw": "Kifua cha manjano siku ya 5"
+          },
+          "prompt": {
+            "en": "Look at the synthetic teaching image. Which danger sign should the CHW recognize first?",
+            "fr": "Regardez l image pedagogique. Quel signe de danger l agent doit-il reconnaitre en premier ?",
+            "sw": "Tazama picha ya mafunzo. Ni dalili gani mfanyakazi wa afya anapaswa kutambua kwanza?"
+          },
+          "asset_id": "jaundice_zone_3.svg",
+          "options": [
+            {
+              "id": "normal_color",
+              "label": {
+                "en": "Normal newborn skin color",
+                "fr": "Couleur normale du nouveau-ne",
+                "sw": "Rangi ya ngozi ya kawaida"
+              }
+            },
+            {
+              "id": "mild_face_only",
+              "label": {
+                "en": "Mild jaundice on face only",
+                "fr": "Ictere leger du visage seulement",
+                "sw": "Manjano madogo usoni tu"
+              }
+            },
+            {
+              "id": "moderate_jaundice_trunk",
+              "label": {
+                "en": "Moderate jaundice reaching the trunk",
+                "fr": "Ictere modere atteignant le tronc",
+                "sw": "Manjano ya wastani hadi kifua"
+              }
+            },
+            {
+              "id": "cyanosis",
+              "label": {
+                "en": "Central cyanosis",
+                "fr": "Cyanose centrale",
+                "sw": "Bluu ya midomo au ulimi"
+              }
+            }
+          ],
+          "answer_key": {
+            "correct_option_ids": ["moderate_jaundice_trunk"],
+            "classification": "YELLOW",
+            "rationale": {
+              "en": "Yellowing beyond the face and onto the trunk is more than mild Kramer zone 1 jaundice. It should trigger careful danger-sign assessment and same-day follow-up or facility review if any feeding, lethargy, or palm/sole yellowing is present.",
+              "fr": "La coloration jaune atteint le tronc, donc ce n est pas seulement une zone 1. Il faut rechercher les signes de danger et organiser un suivi le jour meme ou une evaluation si alimentation faible, lethargie ou paumes/plantes jaunes.",
+              "sw": "Rangi ya manjano imefika kifuani, si usoni pekee. Lazima kutafuta dalili hatari na kupanga ufuatiliaji siku hiyo au rufaa ikiwa kunyonya ni duni, mtoto ni dhaifu, au viganja/nyayo ni njano."
+            },
+            "missed_signs": [
+              {
+                "en": "Jaundice extends below the face.",
+                "fr": "L ictere descend sous le visage.",
+                "sw": "Manjano imepita uso."
+              }
+            ],
+            "action": {
+              "en": "Ask about feeding, age at onset, alertness, and check palms/soles before classifying.",
+              "fr": "Demander l alimentation, le debut, l etat d eveil, puis verifier paumes et plantes.",
+              "sw": "Uliza kuhusu kunyonya, mwanzo wa dalili, uamsho, na kagua viganja na nyayo."
+            },
+            "memory_cue": {
+              "en": "Face only can be mild; trunk means slow down and check every danger sign.",
+              "fr": "Visage seul peut etre leger; le tronc impose de verifier tous les signes.",
+              "sw": "Uso pekee inaweza kuwa ndogo; kifua kinahitaji ukaguzi kamili."
+            },
+            "annotations": [
+              {"label": "face", "x": 45, "y": 18, "w": 14, "h": 15},
+              {"label": "trunk", "x": 39, "y": 36, "w": 26, "h": 28}
+            ]
+          }
+        },
+        {
+          "id": "scleral-icterus-dark-skin",
+          "type": "visual_single_choice",
+          "title": {
+            "en": "Jaundice cue on darker skin",
+            "fr": "Indice d ictere sur peau foncee",
+            "sw": "Dalili ya manjano kwenye ngozi nyeusi"
+          },
+          "prompt": {
+            "en": "Skin tone can make jaundice harder to see. What cue is most useful in this image?",
+            "fr": "Le teint peut rendre l ictere moins visible. Quel indice est le plus utile ici ?",
+            "sw": "Rangi ya ngozi inaweza kuficha manjano. Ni dalili gani muhimu hapa?"
+          },
+          "asset_id": "scleral_icterus_dark_skin.svg",
+          "options": [
+            {
+              "id": "hair_texture",
+              "label": {
+                "en": "Hair texture",
+                "fr": "Texture des cheveux",
+                "sw": "Muundo wa nywele"
+              }
+            },
+            {
+              "id": "scleral_icterus",
+              "label": {
+                "en": "Yellowing in the whites of the eyes",
+                "fr": "Jaunissement du blanc des yeux",
+                "sw": "Njano kwenye weupe wa macho"
+              }
+            },
+            {
+              "id": "foot_creases",
+              "label": {
+                "en": "Plantar creases",
+                "fr": "Plis de la plante du pied",
+                "sw": "Mikunjo ya nyayo"
+              }
+            },
+            {
+              "id": "normal",
+              "label": {
+                "en": "No useful visual cue",
+                "fr": "Aucun indice utile",
+                "sw": "Hakuna dalili muhimu"
+              }
+            }
+          ],
+          "answer_key": {
+            "correct_option_ids": ["scleral_icterus"],
+            "classification": "YELLOW",
+            "rationale": {
+              "en": "Scleral icterus is a high-value cue when skin tone makes jaundice subtle. LUMEN should guide CHWs to inspect eyes, gums, palms, and soles under good light.",
+              "fr": "L ictere scleral est un indice important quand la peau rend la jaunisse discrete. LUMEN doit guider l agent vers les yeux, gencives, paumes et plantes en bonne lumiere.",
+              "sw": "Njano kwenye weupe wa macho ni dalili muhimu wakati ngozi inaficha manjano. LUMEN inaongoza ukaguzi wa macho, fizi, viganja na nyayo kwa mwanga mzuri."
+            },
+            "missed_signs": [
+              {
+                "en": "Check sclera and palms/soles on darker skin.",
+                "fr": "Verifier sclerotiques et paumes/plantes sur peau foncee.",
+                "sw": "Kagua macho na viganja/nyayo kwenye ngozi nyeusi."
+              }
+            ],
+            "action": {
+              "en": "Move to eye close-up, then classify using age, spread, feeding, and alertness.",
+              "fr": "Passer au gros plan des yeux, puis classer selon age, extension, alimentation et eveil.",
+              "sw": "Piga picha karibu ya macho, kisha tumia umri, kuenea, kunyonya, na uamsho."
+            },
+            "memory_cue": {
+              "en": "When skin hides yellow, eyes help reveal it.",
+              "fr": "Quand la peau cache le jaune, les yeux le revelent.",
+              "sw": "Ngozi ikificha njano, macho husaidia kuiona."
+            },
+            "annotations": [
+              {"label": "sclera", "x": 34, "y": 36, "w": 12, "h": 8},
+              {"label": "sclera", "x": 55, "y": 36, "w": 12, "h": 8}
+            ]
+          }
+        },
+        {
+          "id": "omphalitis-severe",
+          "type": "visual_single_choice",
+          "title": {
+            "en": "Redness around the umbilicus",
+            "fr": "Rougeur autour du nombril",
+            "sw": "Uwekundu kuzunguka kitovu"
+          },
+          "prompt": {
+            "en": "What is the safest interpretation of this umbilical finding?",
+            "fr": "Quelle interpretation est la plus sure pour ce signe ombilical ?",
+            "sw": "Tafsiri salama zaidi ya hali hii ya kitovu ni ipi?"
+          },
+          "asset_id": "umbilicus_redness.svg",
+          "options": [
+            {
+              "id": "normal_cord",
+              "label": {
+                "en": "Normal dry cord",
+                "fr": "Cordon sec normal",
+                "sw": "Kitovu kikavu cha kawaida"
+              }
+            },
+            {
+              "id": "local_umbilical_redness",
+              "label": {
+                "en": "Local redness under 2 cm",
+                "fr": "Rougeur locale sous 2 cm",
+                "sw": "Uwekundu chini ya sentimita 2"
+              }
+            },
+            {
+              "id": "severe_omphalitis",
+              "label": {
+                "en": "Severe omphalitis with spreading redness",
+                "fr": "Omphalite severe avec rougeur etendue",
+                "sw": "Maambukizi makali ya kitovu yanayosambaa"
+              }
+            },
+            {
+              "id": "skin_pustules",
+              "label": {
+                "en": "Scattered skin pustules only",
+                "fr": "Pustules cutanees isolees seulement",
+                "sw": "Vipele vya usaha pekee"
+              }
+            }
+          ],
+          "answer_key": {
+            "correct_option_ids": ["severe_omphalitis"],
+            "classification": "RED",
+            "rationale": {
+              "en": "Redness spreading well beyond the umbilical stump is treated as severe omphalitis and possible serious bacterial infection. This needs urgent referral and first-dose antibiotics per local protocol.",
+              "fr": "Une rougeur qui depasse largement le moignon indique une omphalite severe et une possible infection bacterienne grave. Il faut referer en urgence et donner la premiere dose selon le protocole.",
+              "sw": "Uwekundu unaosambaa mbali na kitovu ni omphalitis kali na huashiria maambukizi makubwa. Hii inahitaji rufaa ya haraka na dozi ya kwanza ya antibiotiki kulingana na mwongozo."
+            },
+            "missed_signs": [
+              {
+                "en": "Redness extends beyond the cord base.",
+                "fr": "La rougeur depasse la base du cordon.",
+                "sw": "Uwekundu umeenea nje ya msingi wa kitovu."
+              }
+            ],
+            "action": {
+              "en": "Classify RED, keep warm, give first dose if trained, and refer urgently.",
+              "fr": "Classer ROUGE, garder au chaud, donner la premiere dose si forme, referer en urgence.",
+              "sw": "Weka daraja NYEKUNDU, weka mtoto joto, toa dozi ya kwanza ukiwa umefunzwa, na rufaa haraka."
+            },
+            "memory_cue": {
+              "en": "Cord redness that spreads is sepsis risk until proven otherwise.",
+              "fr": "Rougeur ombilicale etendue = risque de sepsis jusqu a preuve contraire.",
+              "sw": "Uwekundu wa kitovu ukisambaa ni hatari ya sepsis mpaka ithibitishwe vingine."
+            },
+            "annotations": [
+              {"label": "spreading redness", "x": 29, "y": 29, "w": 42, "h": 42}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imnci-classifier",
+      "icon": "traffic",
+      "title": {
+        "en": "IMNCI Classifier",
+        "fr": "Classification IMNCI",
+        "sw": "Uainishaji wa IMNCI"
+      },
+      "description": {
+        "en": "Choose the safest RED/YELLOW/GREEN classification from short field scenarios.",
+        "fr": "Choisir la classification ROUGE/JAUNE/VERT la plus sure a partir de scenarios courts.",
+        "sw": "Chagua uainishaji salama wa NYEKUNDU/NJANO/KIJANI kutokana na visa vifupi."
+      },
+      "cases": [
+        {
+          "id": "fast-breathing-red",
+          "type": "classification_single_choice",
+          "title": {
+            "en": "68 breaths per minute",
+            "fr": "68 respirations par minute",
+            "sw": "Pumzi 68 kwa dakika"
+          },
+          "prompt": {
+            "en": "A 10-day-old baby has a respiratory rate of 68/min, mild chest indrawing, and decreased feeding. What should the CHW choose?",
+            "fr": "Un bebe de 10 jours respire a 68/min, avec tirage leger et alimentation diminuee. Que choisir ?",
+            "sw": "Mtoto wa siku 10 ana pumzi 68/dakika, kifua kinavuta kidogo, na kunyonya kumepungua. Chagua nini?"
+          },
+          "options": [
+            {
+              "id": "green_home",
+              "label": {
+                "en": "GREEN: home care and routine follow-up",
+                "fr": "VERT : soins a domicile et suivi habituel",
+                "sw": "KIJANI: huduma nyumbani na ufuatiliaji wa kawaida"
+              }
+            },
+            {
+              "id": "yellow_treat",
+              "label": {
+                "en": "YELLOW: local treatment only",
+                "fr": "JAUNE : traitement local seulement",
+                "sw": "NJANO: matibabu ya eneo pekee"
+              }
+            },
+            {
+              "id": "red_referral",
+              "label": {
+                "en": "RED: urgent referral for possible serious bacterial infection",
+                "fr": "ROUGE : reference urgente pour infection bacterienne grave possible",
+                "sw": "NYEKUNDU: rufaa ya haraka kwa uwezekano wa maambukizi makubwa"
+              }
+            }
+          ],
+          "answer_key": {
+            "correct_option_ids": ["red_referral"],
+            "classification": "RED",
+            "rationale": {
+              "en": "Respiratory rate at or above 60/min in a young infant is a danger sign. Decreased feeding raises risk further.",
+              "fr": "Une frequence respiratoire a 60/min ou plus chez le nourrisson est un signe de danger. L alimentation diminuee augmente le risque.",
+              "sw": "Pumzi 60/dakika au zaidi kwa mtoto mchanga ni dalili hatari. Kunyonya kidogo huongeza hatari."
+            },
+            "missed_signs": [
+              {
+                "en": "Fast breathing threshold is 60/min.",
+                "fr": "Le seuil de respiration rapide est 60/min.",
+                "sw": "Kizingiti cha pumzi za haraka ni 60/dakika."
+              }
+            ],
+            "action": {
+              "en": "Refer urgently, keep warm, prevent low blood sugar, and use deterministic dosing tools if first dose is indicated.",
+              "fr": "Referer en urgence, garder au chaud, prevenir l hypoglycemie, et utiliser les outils de dose si une premiere dose est indiquee.",
+              "sw": "Rufaa haraka, weka joto, zuia sukari kushuka, na tumia zana za dozi ikiwa dozi ya kwanza inahitajika."
+            },
+            "memory_cue": {
+              "en": "Sixty or more is RED.",
+              "fr": "Soixante ou plus = ROUGE.",
+              "sw": "Sitini au zaidi ni NYEKUNDU."
+            }
+          }
+        },
+        {
+          "id": "few-pustules-yellow",
+          "type": "classification_single_choice",
+          "title": {
+            "en": "Few pustules, feeding well",
+            "fr": "Quelques pustules, bonne alimentation",
+            "sw": "Vipele vichache, ananyonya vizuri"
+          },
+          "prompt": {
+            "en": "A 6-day-old baby has three small skin pustules. The baby feeds well, cries normally, has no fever, and no umbilical redness. What is the best classification?",
+            "fr": "Un bebe de 6 jours a trois petites pustules. Il tete bien, pleure normalement, sans fievre ni rougeur ombilicale. Quelle classification ?",
+            "sw": "Mtoto wa siku 6 ana vipele vitatu vidogo vya usaha. Ananyonya vizuri, analia kawaida, hana homa wala uwekundu wa kitovu. Chagua uainishaji."
+          },
+          "options": [
+            {
+              "id": "green_home",
+              "label": {
+                "en": "GREEN: no infection",
+                "fr": "VERT : pas d infection",
+                "sw": "KIJANI: hakuna maambukizi"
+              }
+            },
+            {
+              "id": "yellow_local_infection",
+              "label": {
+                "en": "YELLOW: local bacterial infection, treat and follow up",
+                "fr": "JAUNE : infection bacterienne locale, traiter et suivre",
+                "sw": "NJANO: maambukizi ya eneo, tibu na fuatilia"
+              }
+            },
+            {
+              "id": "red_referral",
+              "label": {
+                "en": "RED: urgent referral",
+                "fr": "ROUGE : reference urgente",
+                "sw": "NYEKUNDU: rufaa ya haraka"
+              }
+            }
+          ],
+          "answer_key": {
+            "correct_option_ids": ["yellow_local_infection"],
+            "classification": "YELLOW",
+            "rationale": {
+              "en": "Fewer than 10 pustules without systemic danger signs fits local bacterial infection, not urgent referral.",
+              "fr": "Moins de 10 pustules sans signes generaux correspond a une infection bacterienne locale, pas une urgence.",
+              "sw": "Vipele chini ya 10 bila dalili za hatari ni maambukizi ya eneo, si rufaa ya haraka."
+            },
+            "missed_signs": [
+              {
+                "en": "Pustule count matters: fewer than 10 is YELLOW if no danger signs.",
+                "fr": "Le nombre compte : moins de 10 est JAUNE sans signes de danger.",
+                "sw": "Idadi ni muhimu: chini ya 10 ni NJANO bila dalili hatari."
+              }
+            ],
+            "action": {
+              "en": "Treat per local protocol, counsel hygiene, and schedule close follow-up.",
+              "fr": "Traiter selon le protocole local, conseiller l hygiene, et prevoir un suivi rapproche.",
+              "sw": "Tibu kwa mwongozo wa eneo, fundisha usafi, na panga ufuatiliaji wa karibu."
+            },
+            "memory_cue": {
+              "en": "Few pustules: treat locally; many pustules: think RED.",
+              "fr": "Quelques pustules : traiter localement; nombreuses : penser ROUGE.",
+              "sw": "Vipele vichache: tibu eneo; vingi: fikiria NYEKUNDU."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "full-simulation",
+      "icon": "assignment_turned_in",
+      "title": {
+        "en": "Full Simulation",
+        "fr": "Simulation complete",
+        "sw": "Zoezi kamili"
+      },
+      "description": {
+        "en": "Combine visual findings, reported symptoms, classification, and the safest action plan.",
+        "fr": "Combiner signes visuels, symptomes rapportes, classification et conduite la plus sure.",
+        "sw": "Unganisha dalili za picha, taarifa za mama, uainishaji, na hatua salama."
+      },
+      "cases": [
+        {
+          "id": "healthy-home-care",
+          "type": "simulation_single_choice",
+          "title": {
+            "en": "Well baby visit",
+            "fr": "Visite d un bebe bien portant",
+            "sw": "Ziara ya mtoto mzima"
+          },
+          "prompt": {
+            "en": "A 5-day-old term newborn is alert, feeds 10 times/day, has pink warm skin, normal cry, respiratory rate 42/min, and a dry cord. Choose the best classification and action.",
+            "fr": "Nouveau-ne a terme de 5 jours, eveille, tete 10 fois/jour, peau rose et chaude, cri normal, respiration 42/min, cordon sec. Choisir classification et action.",
+            "sw": "Mtoto wa siku 5 aliyezaliwa muda kamili yuko macho, ananyonya mara 10/siku, ngozi ni ya pinki na joto, kilio kawaida, pumzi 42/dakika, kitovu kikavu. Chagua hatua."
+          },
+          "asset_id": "normal_newborn.svg",
+          "options": [
+            {
+              "id": "green_routine",
+              "label": {
+                "en": "GREEN: home care advice, danger-sign counseling, routine follow-up",
+                "fr": "VERT : conseils a domicile, signes de danger, suivi habituel",
+                "sw": "KIJANI: ushauri wa nyumbani, dalili hatari, ufuatiliaji wa kawaida"
+              }
+            },
+            {
+              "id": "yellow_antibiotics",
+              "label": {
+                "en": "YELLOW: oral antibiotics today",
+                "fr": "JAUNE : antibiotiques oraux aujourd hui",
+                "sw": "NJANO: antibiotiki za kumeza leo"
+              }
+            },
+            {
+              "id": "red_referral",
+              "label": {
+                "en": "RED: urgent referral",
+                "fr": "ROUGE : reference urgente",
+                "sw": "NYEKUNDU: rufaa ya haraka"
+              }
+            }
+          ],
+          "answer_key": {
+            "correct_option_ids": ["green_routine"],
+            "classification": "GREEN",
+            "rationale": {
+              "en": "No danger signs are present: feeding, cry, warmth, breathing, color, and cord are all reassuring.",
+              "fr": "Aucun signe de danger : alimentation, cri, chaleur, respiration, couleur et cordon sont rassurants.",
+              "sw": "Hakuna dalili hatari: kunyonya, kilio, joto, kupumua, rangi, na kitovu vyote vinatia moyo."
+            },
+            "missed_signs": [],
+            "action": {
+              "en": "Give home care counseling, explain return-immediately signs, and schedule routine follow-up.",
+              "fr": "Donner les conseils a domicile, expliquer les signes de retour immediat, et programmer le suivi.",
+              "sw": "Toa ushauri wa nyumbani, eleza dalili za kurudi mara moja, na panga ufuatiliaji."
+            },
+            "memory_cue": {
+              "en": "Strong feeding plus normal breathing usually anchors GREEN.",
+              "fr": "Bonne alimentation plus respiration normale orientent vers VERT.",
+              "sw": "Kunyonya vizuri pamoja na pumzi kawaida huashiria KIJANI."
+            },
+            "annotations": [
+              {"label": "normal color", "x": 39, "y": 25, "w": 25, "h": 35}
+            ]
+          }
+        },
+        {
+          "id": "jaundice-poor-feeding-red",
+          "type": "simulation_single_choice",
+          "title": {
+            "en": "Jaundice with poor feeding",
+            "fr": "Ictere avec mauvaise alimentation",
+            "sw": "Manjano na kunyonya duni"
+          },
+          "prompt": {
+            "en": "A 4-day-old newborn has yellow skin reaching palms and soles. The mother says feeding has been poor since yesterday and the baby is hard to wake. Choose the safest plan.",
+            "fr": "Nouveau-ne de 4 jours, peau jaune jusqu aux paumes et plantes. La mere dit que l alimentation est mauvaise depuis hier et le bebe se reveille difficilement. Choisir le plan le plus sur.",
+            "sw": "Mtoto wa siku 4 ana manjano hadi viganja na nyayo. Mama anasema kunyonya ni duni tangu jana na mtoto huamka kwa shida. Chagua mpango salama zaidi."
+          },
+          "asset_id": "jaundice_palms.svg",
+          "options": [
+            {
+              "id": "green_sunlight",
+              "label": {
+                "en": "GREEN: advise sunlight and routine follow-up",
+                "fr": "VERT : conseiller soleil et suivi habituel",
+                "sw": "KIJANI: shauri jua na ufuatiliaji wa kawaida"
+              }
+            },
+            {
+              "id": "yellow_check_tomorrow",
+              "label": {
+                "en": "YELLOW: recheck tomorrow",
+                "fr": "JAUNE : revoir demain",
+                "sw": "NJANO: kagua kesho"
+              }
+            },
+            {
+              "id": "red_urgent_referral",
+              "label": {
+                "en": "RED: urgent referral, keep warm, prevent low blood sugar, first dose if trained",
+                "fr": "ROUGE : reference urgente, garder chaud, prevenir hypoglycemie, premiere dose si forme",
+                "sw": "NYEKUNDU: rufaa haraka, weka joto, zuia sukari kushuka, dozi ya kwanza ukiwa umefunzwa"
+              }
+            }
+          ],
+          "answer_key": {
+            "correct_option_ids": ["red_urgent_referral"],
+            "classification": "RED",
+            "rationale": {
+              "en": "Jaundice on palms/soles plus poor feeding and lethargy is a danger-sign cluster. This is urgent referral, not routine jaundice advice.",
+              "fr": "Ictere paumes/plantes plus mauvaise alimentation et lethargie forme un groupe de signes de danger. Reference urgente, pas conseil de routine.",
+              "sw": "Manjano kwenye viganja/nyayo pamoja na kunyonya duni na udhaifu ni mkusanyiko wa dalili hatari. Hii ni rufaa ya haraka."
+            },
+            "missed_signs": [
+              {
+                "en": "Palms/soles yellow is severe jaundice.",
+                "fr": "Paumes/plantes jaunes = ictere severe.",
+                "sw": "Viganja/nyayo za njano ni manjano makali."
+              },
+              {
+                "en": "Poor feeding and hard to wake are danger signs.",
+                "fr": "Mauvaise alimentation et reveil difficile sont des signes de danger.",
+                "sw": "Kunyonya duni na kuamka kwa shida ni dalili hatari."
+              }
+            ],
+            "action": {
+              "en": "Classify RED, refer urgently, keep baby warm, prevent low blood sugar, and use dosing/referral tools.",
+              "fr": "Classer ROUGE, referer en urgence, garder au chaud, prevenir hypoglycemie, utiliser outils de dose/reference.",
+              "sw": "Weka NYEKUNDU, rufaa haraka, weka joto, zuia sukari kushuka, tumia zana za dozi/rufaa."
+            },
+            "memory_cue": {
+              "en": "Yellow palms plus poor feeding is never a wait-and-see case.",
+              "fr": "Paumes jaunes plus mauvaise alimentation : ne jamais attendre.",
+              "sw": "Viganja vya njano pamoja na kunyonya duni si kesi ya kusubiri."
+            },
+            "annotations": [
+              {"label": "palm yellowing", "x": 21, "y": 62, "w": 16, "h": 12},
+              {"label": "sole yellowing", "x": 62, "y": 64, "w": 18, "h": 12}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

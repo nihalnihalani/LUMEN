@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="LUMEN Edge — AI neonatal danger-sign screening for community health workers. Qwen Cloud with on-device Qwen3-VL-4B fallback." />
+  <title>LUMEN Edge — Lifesaving Universal Monitoring for Every Newborn</title>
+
+  <!-- Google Fonts: Inter for body, Roboto Mono for code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Material Symbols (outlined style — Google's latest icon set) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- Top App Bar — persistent across all phases              -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <header id="app-bar">
+      <div class="app-bar-content">
+        <div class="app-bar-left">
+          <button id="btn-back" class="icon-button hidden" aria-label="Go back">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <div class="app-bar-title">
+            <span class="logo-icon material-symbols-outlined">monitoring</span>
+            <h1 data-i18n="app_title">LUMEN</h1>
+          </div>
+        </div>
+        <div class="app-bar-right">
+          <div id="connection-status" class="status-chip status-checking">
+            <span class="status-dot"></span>
+            <span class="status-text" data-i18n="status_checking">Checking…</span>
+          </div>
+          <button id="btn-settings" class="icon-button" aria-label="Settings">
+            <span class="material-symbols-outlined">settings</span>
+          </button>
+        </div>
+      </div>
+      <!-- Phase progress indicator (shown during assessment) -->
+      <div id="phase-progress" class="hidden">
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="phase-label" class="phase-label">Intake</span>
+      </div>
+    </header>
+
+    <!-- Settings Modal Overlay -->
+    <div id="settings-overlay" class="settings-overlay hidden">
+      <div class="settings-panel">
+        <div class="settings-header">
+          <h2>
+            <span class="material-symbols-outlined">settings</span>
+            Settings
+          </h2>
+          <button id="btn-close-settings" class="icon-button" aria-label="Close settings">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="settings-body">
+          <!-- Model info -->
+          <div class="settings-section">
+            <h3>Model</h3>
+            <div class="settings-info-row">
+              <span>Gemma 4 E4B-IT (IQ4_XS)</span>
+              <span class="settings-badge">4.38 GiB</span>
+            </div>
+            <div class="settings-info-row">
+              <span>llama.cpp</span>
+              <span class="settings-badge" id="settings-runtime-status">Checking...</span>
+            </div>
+          </div>
+
+          <!-- Toggles -->
+          <div class="settings-section">
+            <h3>Display</h3>
+            <label class="settings-toggle">
+              <span>Show model thinking</span>
+              <input type="checkbox" id="settings-show-thinking" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3>About</h3>
+            <p class="settings-about">
+              LUMEN — Lifesaving Universal Monitoring for Every Newborn<br>
+              WHO IMNCI clinical decision-support for community health workers.<br>
+              Runs 100% offline on-device.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- HOME Screen                                             -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section id="screen-home" class="screen active">
+      <div class="home-hero">
+        <div class="hero-icon-container">
+          <span class="material-symbols-outlined hero-icon">child_care</span>
+        </div>
+        <h2 data-i18n="home_title">Neonatal Assessment</h2>
+        <p class="subtitle" data-i18n="home_subtitle">AI-assisted danger sign detection for community health workers</p>
+      </div>
+
+      <div class="home-actions">
+        <button id="btn-new-assessment" class="btn-primary btn-large">
+          <span class="material-symbols-outlined">add_circle</span>
+          <span data-i18n="btn_new_assessment">New Assessment</span>
+        </button>
+        <button id="btn-history" class="btn-secondary">
+          <span class="material-symbols-outlined">history</span>
+          <span data-i18n="btn_past_encounters">Past Encounters</span>
+          <span id="encounter-count" class="badge hidden">0</span>
+        </button>
+        <button id="btn-followups" class="btn-secondary">
+          <span class="material-symbols-outlined">event_upcoming</span>
+          <span data-i18n="btn_followups">Follow-Ups Due</span>
+          <span id="followup-count" class="badge hidden">0</span>
+        </button>
+        <button id="btn-training" class="btn-secondary">
+          <span class="material-symbols-outlined">school</span>
+          <span data-i18n="btn_training">Training Mode</span>
+          <span class="chip-label">Live</span>
+        </button>
+      </div>
+
+      <div class="home-info-cards">
+        <div class="info-card">
+          <span class="material-symbols-outlined">visibility</span>
+          <div>
+            <strong data-i18n="info_vision_title">Vision</strong>
+            <p data-i18n="info_vision_desc">Camera-guided capture for jaundice, umbilical infection, respiratory distress</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="material-symbols-outlined">psychology</span>
+          <div>
+            <strong data-i18n="info_reasoning_title">Reasoning</strong>
+            <p data-i18n="info_reasoning_desc">WHO IMNCI protocol followed step-by-step with transparent thinking</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="material-symbols-outlined">local_pharmacy</span>
+          <div>
+            <strong data-i18n="info_actions_title">Actions</strong>
+            <p data-i18n="info_actions_desc">Automated medication dosing, z-scores, and referral letter generation</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="screened-signs">
+        <summary>
+          <span class="material-symbols-outlined">checklist</span>
+          <strong>What LUMEN screens for</strong>
+          <span class="screened-count">21 checks</span>
+        </summary>
+        <div class="screened-body">
+          <h4>Visual danger signs (WHO IMNCI · 10)</h4>
+          <ul>
+            <li><span class="material-symbols-outlined">palette</span>Jaundice — Kramer-zone severity</li>
+            <li><span class="material-symbols-outlined">water_drop</span>Cyanosis — central / peripheral</li>
+            <li><span class="material-symbols-outlined">contrast</span>Pallor</li>
+            <li><span class="material-symbols-outlined">healing</span>Skin pustules / boils</li>
+            <li><span class="material-symbols-outlined">circle</span>Omphalitis — umbilical infection</li>
+            <li><span class="material-symbols-outlined">pulmonology</span>Chest indrawing</li>
+            <li><span class="material-symbols-outlined">air</span>Nasal flaring</li>
+            <li><span class="material-symbols-outlined">monitor_weight</span>Visible wasting</li>
+            <li><span class="material-symbols-outlined">grain</span>Bulging fontanelle</li>
+            <li><span class="material-symbols-outlined">accessibility_new</span>Lethargy / poor tone</li>
+          </ul>
+
+          <h4>Audio + verbal danger signs (4)</h4>
+          <ul>
+            <li><span class="material-symbols-outlined">pulmonology</span>Fast breathing — tap-to-count, ≥60/min</li>
+            <li><span class="material-symbols-outlined">graphic_eq</span>Cry quality — weak / absent / high-pitched</li>
+            <li><span class="material-symbols-outlined">record_voice_over</span>Grunting / stridor</li>
+            <li><span class="material-symbols-outlined">family_restroom</span>Mother's report — feeding, fever, fits</li>
+          </ul>
+
+          <h4>Beyond IMNCI — emerging checks (7)</h4>
+          <ul>
+            <li><span class="material-symbols-outlined">face</span>Dysmorphic facial features (Down, Cornelia, Noonan)</li>
+            <li><span class="material-symbols-outlined">straighten</span>Visual weight estimate (no scale needed)</li>
+            <li><span class="material-symbols-outlined">footprint</span>Gestational age (plantar creases)</li>
+            <li><span class="material-symbols-outlined">ac_unit</span>Hypothermia risk (no thermometer needed)</li>
+            <li><span class="material-symbols-outlined">water_drop</span>Dehydration severity</li>
+            <li><span class="material-symbols-outlined">restaurant</span>Breastfeeding latch / feeding plan</li>
+            <li><span class="material-symbols-outlined">pregnant_woman</span>Mother health screen (postpartum)</li>
+          </ul>
+
+          <p class="screened-note">Plus optional placenta analysis on birth visits, structured JSON encounter records, supervisor sync, and follow-up scheduling.</p>
+        </div>
+      </details>
+
+      <footer class="home-footer">
+        <p data-i18n="footer_text">Powered by <strong>Gemma 4 E4B</strong> · Runs 100% offline · WHO IMNCI protocols</p>
+      </footer>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- INTAKE Screen — patient info + spoken observations      -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section id="screen-intake" class="screen">
+      <div class="screen-content">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon">medical_information</span>
+          <div>
+            <h2 data-i18n="intake_title">Patient Intake</h2>
+            <p data-i18n="intake_subtitle">Enter or speak the baby's information and the mother's concerns</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-age" data-i18n="label_age">Age (days)</label>
+          <input type="number" id="input-age" min="0" max="28" data-i18n="placeholder_age" data-i18n-attr="placeholder" placeholder="e.g. 5" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-sex" data-i18n="label_sex">Sex</label>
+            <select id="input-sex">
+              <option value="" data-i18n="option_select">Select…</option>
+              <option value="male" data-i18n="option_male">Male</option>
+              <option value="female" data-i18n="option_female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="input-weight" data-i18n="label_weight">Weight (kg)</label>
+            <input type="number" id="input-weight" min="0.5" max="10" step="0.1" data-i18n="placeholder_weight" data-i18n-attr="placeholder" placeholder="e.g. 2.8" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-birth-setting" data-i18n="label_birth_setting">Birth setting</label>
+          <select id="input-birth-setting">
+            <option value="" data-i18n="option_select">Select…</option>
+            <option value="facility" data-i18n="option_facility">Health facility</option>
+            <option value="home" data-i18n="option_home_birth">Home birth</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="input-observations" data-i18n="label_observations">Observations / Chief complaint</label>
+          <div class="textarea-with-mic">
+            <textarea id="input-observations" rows="4" data-i18n="placeholder_observations" data-i18n-attr="placeholder" placeholder="Describe the baby's condition, mother's concerns, feeding status, etc.&#10;&#10;Example: Baby has yellow skin on the trunk, has not been breastfeeding well for 2 days. Baby cries weakly."></textarea>
+            <button id="btn-voice-input" class="btn-mic" aria-label="Voice input">
+              <span class="material-symbols-outlined">mic</span>
+            </button>
+          </div>
+          <div id="voice-status" class="voice-status hidden">
+            <div id="voice-level" class="voice-level-bar"></div>
+            <span id="voice-status-text" class="voice-status-text">Listening...</span>
+            <button id="btn-voice-cancel" class="btn-icon-small" aria-label="Cancel recording">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-language" data-i18n="label_language">Assessment Language</label>
+          <select id="input-language">
+            <!-- Populated dynamically by i18n module -->
+          </select>
+        </div>
+
+        <!-- Placenta toggle — only for birth visits -->
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="input-placenta" />
+            <span data-i18n="label_placenta">Include placenta assessment (birth visit)</span>
+          </label>
+        </div>
+
+        <button id="btn-start-capture" class="btn-primary btn-large">
+          <span class="material-symbols-outlined">photo_camera</span>
+          <span data-i18n="btn_start_capture">Start Visual Assessment</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- CAMERA Screen — guided capture with overlays            -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section id="screen-camera" class="screen camera-screen">
+      <!-- Live camera feed -->
+      <video id="camera-video" autoplay playsinline muted></video>
+      
+      <!-- Canvas for overlay rendering -->
+      <canvas id="camera-overlay"></canvas>
+
+      <!-- Capture flash effect -->
+      <div id="capture-flash" class="capture-flash"></div>
+
+      <!-- Camera UI overlay -->
+      <div class="camera-ui">
+        <div class="camera-top">
+          <div id="camera-step-label" class="camera-step-label">
+            <span class="material-symbols-outlined">face</span>
+            <span class="label-text">Position the baby's face</span>
+          </div>
+          <div class="camera-top-right">
+            <button id="btn-flash-toggle" class="camera-btn-icon" aria-label="Toggle flashlight">
+              <span class="material-symbols-outlined">flash_off</span>
+            </button>
+            <div id="camera-step-counter" class="step-counter">1 / 7</div>
+          </div>
+        </div>
+
+        <div class="camera-bottom">
+          <div id="camera-instruction" class="camera-instruction">
+            Align the baby's face within the oval guide
+          </div>
+          <div class="camera-controls">
+            <button id="btn-skip-capture" class="btn-text">
+              <span data-i18n="btn_skip">Skip</span>
+            </button>
+            <button id="btn-capture" class="btn-capture" aria-label="Capture image">
+              <span class="capture-ring"></span>
+              <span class="material-symbols-outlined">photo_camera</span>
+            </button>
+            <button id="btn-upload-fallback" class="btn-text">
+              <span class="material-symbols-outlined">upload_file</span>
+              <span data-i18n="btn_upload">Upload</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- File upload fallback (hidden, triggered programmatically) -->
+      <input type="file" id="file-upload" accept="image/*" capture="environment" class="hidden" />
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- RESPIRATORY Screen — tap-to-count breathing rate        -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section id="screen-respiratory" class="screen">
+      <div class="screen-content respiratory-content">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon">pulmonology</span>
+          <div>
+            <h2 data-i18n="respiratory_title">Respiratory Assessment</h2>
+            <p data-i18n="respiratory_subtitle">Tap the button each time the baby breathes in</p>
+          </div>
+        </div>
+
+        <div id="resp-timer" class="resp-timer">
+          <svg viewBox="0 0 120 120" class="timer-ring">
+            <circle cx="60" cy="60" r="54" class="timer-track" />
+            <circle cx="60" cy="60" r="54" id="timer-progress" class="timer-progress" />
+          </svg>
+          <div class="timer-center">
+            <span id="timer-seconds" class="timer-seconds">15</span>
+            <span class="timer-label" data-i18n="respiratory_seconds">seconds</span>
+          </div>
+        </div>
+
+        <div id="resp-count" class="resp-count">
+          <span id="breath-count" class="breath-count-value">0</span>
+          <span class="breath-count-label" data-i18n="respiratory_breaths">breaths</span>
+        </div>
+
+        <button id="btn-tap-breath" class="btn-tap" disabled>
+          <span class="material-symbols-outlined">touch_app</span>
+          <span data-i18n="btn_tap_breath">Tap for each breath</span>
+        </button>
+
+        <div class="resp-actions">
+          <button id="btn-start-counting" class="btn-primary">
+            <span class="material-symbols-outlined">play_arrow</span>
+            <span data-i18n="btn_start_counting">Start Counting</span>
+          </button>
+          <button id="btn-record-cry" class="btn-secondary">
+            <span class="material-symbols-outlined">graphic_eq</span>
+            <span data-i18n="btn_record_cry">Record Cry (10s)</span>
+          </button>
+          <button id="btn-skip-respiratory" class="btn-text">
+            <span data-i18n="btn_skip_respiratory">Skip this step</span>
+          </button>
+        </div>
+        <div id="cry-recording-status" class="cry-status hidden">
+          <span class="material-symbols-outlined spinning">graphic_eq</span>
+          <span id="cry-status-text">Recording baby's cry...</span>
+        </div>
+
+        <div id="resp-result" class="resp-result hidden">
+          <div id="resp-rate-display" class="resp-rate-display"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- REASONING Screen — streamed model output                -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section id="screen-reasoning" class="screen">
+      <div class="screen-content">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon">psychology</span>
+          <div>
+            <h2 data-i18n="reasoning_title">IMNCI Assessment</h2>
+            <p data-i18n="reasoning_subtitle">Analyzing findings using WHO protocols…</p>
+          </div>
+        </div>
+
+        <!-- Pre-reasoning data summary -->
+        <div id="data-summary" class="data-summary"></div>
+
+        <!-- Thinking/reasoning display -->
+        <div id="reasoning-container" class="reasoning-container">
+          <div id="thinking-section" class="thinking-section hidden">
+            <div class="thinking-header">
+              <span class="material-symbols-outlined">neurology</span>
+              <span data-i18n="thinking_label">Model Reasoning</span>
+              <button id="btn-toggle-thinking" class="btn-icon-small">
+                <span class="material-symbols-outlined">expand_less</span>
+              </button>
+            </div>
+            <div id="thinking-content" class="thinking-content"></div>
+          </div>
+
+          <div id="response-section" class="response-section">
+            <div id="response-content" class="response-content">
+              <div class="loading-indicator">
+                <div class="loading-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <p data-i18n="loading_text">Sending images to Gemma 4 for analysis…</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool call results appear here -->
+          <div id="tool-results" class="tool-results"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- RESULTS Screen — classification + action plan           -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section id="screen-results" class="screen">
+      <div class="screen-content">
+        <!-- Classification banner -->
+        <div id="classification-banner" class="classification-banner severity-unknown">
+          <span id="classification-icon" class="classification-icon material-symbols-outlined">pending</span>
+          <div>
+            <div id="classification-label" class="classification-label">Assessment Complete</div>
+            <div id="classification-detail" class="classification-detail"></div>
+          </div>
+        </div>
+
+        <!-- 21-check danger sign checklist -->
+        <div id="result-checklist" class="result-checklist"></div>
+
+        <!-- Action items -->
+        <div id="action-items" class="action-items"></div>
+
+        <!-- Tool outputs (doses, z-scores, referral letter) -->
+        <div id="result-tools" class="result-tools"></div>
+
+        <!-- Full assessment text -->
+        <details class="result-details">
+          <summary>
+            <span class="material-symbols-outlined">description</span>
+            <span data-i18n="label_full_text">Full Assessment Text</span>
+          </summary>
+          <div id="full-assessment-text" class="full-assessment-text"></div>
+        </details>
+
+        <!-- Read aloud button (TTS) -->
+        <button id="btn-read-aloud" class="btn-secondary btn-tts">
+          <span class="material-symbols-outlined">volume_up</span>
+          <span data-i18n="btn_read_aloud">Read Aloud</span>
+        </button>
+
+        <!-- Disclaimer banner -->
+        <div class="disclaimer-banner">
+          <span class="material-symbols-outlined">info</span>
+          <p data-i18n="disclaimer">⚠️ This is decision-support only. Always verify with a qualified health professional before administering any treatment.</p>
+        </div>
+
+        <!-- Actions bar -->
+        <div class="results-actions">
+          <button id="btn-save-encounter" class="btn-primary">
+            <span class="material-symbols-outlined">save</span>
+            <span data-i18n="btn_save_encounter">Save Encounter</span>
+          </button>
+          <button id="btn-new-from-results" class="btn-secondary">
+            <span class="material-symbols-outlined">add</span>
+            <span data-i18n="btn_new_from_results">New Assessment</span>
+          </button>
+        </div>
+
+        <!-- Referral Not Possible — PSBI management (shown only for urgent) -->
+        <div id="referral-not-possible" class="referral-not-possible hidden">
+          <button id="btn-referral-not-possible" class="btn-warning">
+            <span class="material-symbols-outlined">block</span>
+            <span data-i18n="btn_referral_not_possible">Referral Not Possible</span>
+          </button>
+          <p class="referral-note">Switches to WHO PSBI simplified outpatient management protocol</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- HISTORY Screen — past encounters                        -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section id="screen-history" class="screen">
+      <div class="screen-content">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon">history</span>
+          <div>
+            <h2 data-i18n="history_title">Past Encounters</h2>
+            <p data-i18n="history_subtitle">Review previous assessments</p>
+          </div>
+        </div>
+        <div id="encounter-list" class="encounter-list">
+          <div class="empty-state">
+            <span class="material-symbols-outlined">folder_open</span>
+            <p data-i18n="history_empty">No encounters yet</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING Screen - CHW skill reinforcement -->
+    <section id="screen-training" class="screen">
+      <div class="screen-content training-content">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon">school</span>
+          <div>
+            <h2 data-i18n="training_title">Training Mode</h2>
+            <p>Practice visual danger signs and IMNCI decisions with offline simulated cases.</p>
+          </div>
+        </div>
+
+        <div id="training-progress-summary" class="training-progress-summary">
+          <div class="loading-indicator compact">
+            <div class="loading-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <p>Loading curriculum...</p>
+          </div>
+        </div>
+
+        <div id="training-recommended" class="training-recommended hidden"></div>
+
+        <div id="training-module-list" class="training-module-list"></div>
+
+        <div id="training-case-panel" class="training-case-panel hidden"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Entry point -->
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
