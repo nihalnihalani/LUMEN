@@ -161,7 +161,7 @@ class TrainingAttempt(BaseModel):
 
 
 class TrainingCoachRequest(TrainingAttempt):
-    """Request for optional Gemma coaching after grading."""
+    """Request for optional Qwen coaching after grading."""
     pass
 
 

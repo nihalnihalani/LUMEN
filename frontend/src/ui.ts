@@ -67,7 +67,7 @@ export function createStreamState(): StreamState {
 /**
  * Process a stream event and update the UI.
  *
- * Gemma 4 emits reasoning in <|channel>thought\n...<channel|> blocks.
+ * The model emits reasoning in <|channel>thought\n...<channel|> blocks.
  * We detect these in real-time and route content to either the thinking
  * panel or the visible response panel.
  */

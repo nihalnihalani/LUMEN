@@ -10,7 +10,7 @@ smartphone transcutaneous-bilirubinometry pipelines do (BiliCam / Picterus style
      (white-balanced RGB, CIE-Lab a*/b*, chroma, yellowness ratios, spread).
 
 These ~30 features feed a gradient-boosted classifier that runs in well under a
-millisecond on-device and is ensembled with the Gemma-4-E4B + LoRA vision pass.
+millisecond on-device and is ensembled with the Qwen3-VL-4B + LUMEN-Q vision pass.
 
 Used by train_jaundice_gbm.py (training) and evaluate_gguf_runtime.py (ensemble eval).
 """

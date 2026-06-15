@@ -1,7 +1,7 @@
 """
 LUMEN Clinical Tools
 =====================
-Deterministic clinical tool implementations that the Gemma 4 model can invoke
+Deterministic clinical tool implementations that the Qwen model can invoke
 via function calling. These are safety-critical calculations that must NOT be
 left to the LLM — they use verified WHO reference data and enforce hard safety
 caps on medication dosages.

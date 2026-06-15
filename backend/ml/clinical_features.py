@@ -4,7 +4,7 @@ LUMEN clinical danger-sign feature extraction + the WHO IMNCI young-infant rule.
 Shared by the backend ensemble (ml/ensemble.py) and the training/eval harness.
 The LightGBM model that consumes these features distils the WHO IMNCI
 young-infant danger-sign decision logic into a fast (sub-millisecond, on-device)
-gradient-boosted classifier. It is ensembled with the Gemma-4-E4B + LoRA "Pass 3"
+gradient-boosted classifier. It is ensembled with the Qwen3-VL-4B + LUMEN-Q "Pass 3"
 classification as a deterministic safety check.
 
 Feature space (per encounter): the structured danger-sign profile that the LLM also

@@ -13,7 +13,7 @@
  * Fallback: If Whisper.cpp is unavailable, the module gracefully degrades
  * to manual text input (the textarea on the intake screen).
  *
- * Gemma 4 E4B also supports native ASR — when llama.cpp adds audio input
+ * Qwen also supports native ASR (cloud qwen3-omni-flash) — when llama.cpp adds audio input
  * support, speech can go directly to the model. This module provides the
  * reliable Whisper-based path for the competition demo.
  */

@@ -470,7 +470,7 @@ async def submit_training_attempt(attempt: TrainingAttempt):
 
 @app.post("/api/training/coach")
 async def training_coach(request: TrainingCoachRequest):
-    """Stream optional Gemma coaching after deterministic grading."""
+    """Stream optional Qwen coaching after deterministic grading."""
     curriculum = _load_training_curriculum()
     module, case = _find_training_case(curriculum, request.module_id, request.case_id)
     result = _grade_training_attempt(request)

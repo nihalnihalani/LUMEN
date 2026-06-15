@@ -1062,8 +1062,8 @@ def run_evaluation(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Evaluate LUMEN deployed inference.")
     parser.add_argument("--backend", default="http://127.0.0.1:8000")
-    parser.add_argument("--run-name", default="base-gemma")
-    parser.add_argument("--model-label", default="base-gemma-no-lora")
+    parser.add_argument("--run-name", default="base-qwen")
+    parser.add_argument("--model-label", default="base-qwen-no-lora")
     parser.add_argument("--suites", default="clinical,jaundice", help="Comma-separated: clinical,jaundice")
     parser.add_argument("--filter", default="", help="Substring filter on case id or label")
     parser.add_argument("--max-cases", type=int, default=0)

@@ -5,7 +5,7 @@
  *
  * LUMEN is an AI-powered neonatal danger sign assessment tool designed
  * for community health workers in low-resource settings. It uses
- * Google's Gemma 4 E4B model running locally via llama.cpp to provide:
+ * Qwen Cloud (DashScope) with an on-device Qwen3-VL-4B fallback via llama.cpp:
  *
  *   🔍 Vision — Camera-guided capture for jaundice, umbilical infection,
  *               respiratory distress, and other visual danger signs
@@ -24,7 +24,7 @@
  * Architecture:
  *   Frontend (Vite, port 3000) → Backend (FastAPI, port 8000) → llama-server (port 8080)
  *
- * Built for the Google Gemma 4 Impact Challenge 2026.
+ * Built for the Global AI Hackathon with Qwen Cloud.
  * Author: Marc Donovici
  */
 
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'background: #1a73e8; color: white; font-weight: bold; padding: 4px 8px; border-radius: 4px 0 0 4px;',
     'background: #e8f0fe; color: #1a73e8; font-weight: bold; padding: 4px 8px; border-radius: 0 4px 4px 0;',
   );
-  console.log('Powered by Gemma 4 E4B · llama.cpp · WHO IMNCI protocols');
+  console.log('Powered by Qwen Cloud · on-device Qwen3-VL fallback · WHO IMNCI protocols');
   console.log('12 languages · 7 camera steps · WHO IMNCI · PSBI protocol');
   console.log('───────────────────────────────────────────────');
 

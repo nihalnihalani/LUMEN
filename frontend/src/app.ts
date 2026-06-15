@@ -619,7 +619,7 @@ export class LUMENApp {
       ${annotations}
       <button id="btn-training-coach" class="btn-secondary">
         <span class="material-symbols-outlined">psychology</span>
-        <span>Ask Gemma coach</span>
+        <span>Ask Qwen coach</span>
       </button>
       <div id="training-coach-output" class="training-coach-output hidden"></div>`;
   }
@@ -675,7 +675,7 @@ export class LUMENApp {
     const output = this.el('training-coach-output');
     if (!output) return;
     output.classList.remove('hidden');
-    output.textContent = 'Gemma coach is preparing feedback...';
+    output.textContent = 'Qwen coach is preparing feedback...';
 
     let visible = '';
     await streamTrainingCoach({

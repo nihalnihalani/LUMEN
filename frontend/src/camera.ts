@@ -314,7 +314,7 @@ export class CameraManager {
 
   /**
    * Record a short video clip as a series of frames for respiratory video analysis.
-   * Gemma 4 E4B can analyze multiple sequential frames to detect chest movement,
+   * Qwen3-VL can analyze multiple sequential frames to detect chest movement,
    * nasal flaring, and intercostal retractions over time.
    *
    * @param durationMs - Recording duration in milliseconds (default 5 seconds)

@@ -13,7 +13,7 @@ live backend:
     same principle as smartphone transcutaneous bilirubinometry. Best-effort: if no
     usable reference is present it gray-world-falls-back and the LLM grade wins.
 
-Arbitration: the calibrated GBM produces the final classification; Gemma 4 produces
+Arbitration: the calibrated GBM produces the final classification; Qwen3-VL produces
 the clinical reasoning and the localised action plan; any disagreement is reported
 so the encounter can be routed to supervisor review.
 
