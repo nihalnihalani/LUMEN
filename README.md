@@ -82,10 +82,14 @@ docs/          ARCHITECTURE.md · ALIBABA_DEPLOYMENT.md
 | Local fallback | `Qwen3-VL-4B-Instruct` + LUMEN-Q LoRA | on-device when offline |
 
 ## Deployment & proof
-Backend runs on **Alibaba Cloud Function Compute 3.0** with **OSS** storage — see
-[`docs/ALIBABA_DEPLOYMENT.md`](docs/ALIBABA_DEPLOYMENT.md). Proof code files:
-[`backend/cloud/oss_client.py`](backend/cloud/oss_client.py) (OSS) and
-[`backend/providers/cloud_qwen.py`](backend/providers/cloud_qwen.py) (DashScope).
+The reasoning path runs on **Qwen Cloud (Alibaba Cloud Model Studio / DashScope)** and is
+**verified live** against the flagship models (`qwen3-vl-plus`, `qwen3-omni-flash`,
+`qwen3.7-plus`). The backend is **deployable on Alibaba Cloud Function Compute 3.0** with
+**OSS** storage: the container image and Serverless Devs spec are provided and verified to
+build and run — see [`docs/ALIBABA_DEPLOYMENT.md`](docs/ALIBABA_DEPLOYMENT.md). Proof code
+files: [`backend/providers/cloud_qwen.py`](backend/providers/cloud_qwen.py) (Qwen Cloud /
+DashScope — exercised live) and [`backend/cloud/oss_client.py`](backend/cloud/oss_client.py)
+(OSS via the `oss2` SDK).
 
 ## Safety & ethics
 Decision-support only; every output is reviewed by the CHW and, for RED/YELLOW,

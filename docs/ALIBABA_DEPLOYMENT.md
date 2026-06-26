@@ -1,8 +1,16 @@
 # Alibaba Cloud deployment & proof
 
-LUMEN Edge runs its "online brain" on **Alibaba Cloud Function Compute 3.0** and
-stores encounters in **Alibaba Cloud OSS**. This doc covers deployment and the
-**proof-of-deployment** artifacts the hackathon requires.
+LUMEN Edge's "online brain" calls **Qwen Cloud (Alibaba Cloud Model Studio /
+DashScope)** for reasoning — this path is **verified live**. The backend is **built to
+run on Alibaba Cloud Function Compute 3.0** and to store encounters in **Alibaba Cloud
+OSS**; that deployment is **deployment-ready** (the container image and Serverless Devs
+spec below build and run). This doc covers how to deploy it and the proof artifacts.
+
+> **Credentials note.** The hackathon **Qwen Cloud** account provides a DashScope **API
+> key** (`sk-...`) for *model inference only*. **Function Compute and OSS live on a
+> separate Alibaba Cloud International account** and need an **AccessKey pair** (`LTAI...`),
+> not the `sk-...` key. So the Qwen Cloud reasoning path works with the hackathon key alone;
+> deploying the backend to FC + OSS additionally requires that AccessKey.
 
 ## What runs where
 - **Function Compute (FC 3.0, custom container)** — the FastAPI orchestrator +
@@ -58,14 +66,20 @@ curl https://<fc-url>/api/edge/status      # shows cloud=ok and oss.enabled=true
 The rules ask for **a link to a repo code file that uses Alibaba Cloud services
 and APIs**, plus a short recording. Use:
 
-1. **`backend/cloud/oss_client.py`** — uses the Alibaba Cloud **OSS `oss2` SDK**
-   to store/sync encounters. *(primary proof)*
-2. **`backend/providers/cloud_qwen.py`** — calls **Alibaba Cloud Model Studio
-   (DashScope)**. *(secondary proof)*
-3. **`deploy/s.yaml` + `deploy/Dockerfile`** — the Function Compute deployment.
+1. **`backend/providers/cloud_qwen.py`** — calls **Alibaba Cloud Model Studio
+   (DashScope / Qwen Cloud)**; exercised live against `qwen3-vl-plus`,
+   `qwen3-omni-flash`, and `qwen3.7-plus`. *(primary proof)*
+2. **`backend/cloud/oss_client.py`** — uses the Alibaba Cloud **OSS `oss2` SDK**
+   to store/sync encounters. *(secondary; needs an Alibaba Cloud International
+   AccessKey to run against a live bucket)*
+3. **`deploy/s.yaml` + `deploy/Dockerfile`** — the Function Compute deployment
+   (image verified to build + run).
 
-**Recording checklist (≤ the demo, separate clip):**
-- FC console showing the `lumen-edge-backend` function + the HTTP trigger URL.
-- `curl https://<fc-url>/api/edge/status` returning `cloud: ok`.
-- Run one assessment through the deployed URL, then show the new object under
-  `encounters/<id>/record.json` in the **OSS console**.
+**Recording checklist:**
+- *(achievable with the Qwen Cloud key — primary proof)* Show the app served by Qwen
+  Cloud: `cd backend && python selftest_router.py --chat` printing
+  `serving via: cloud / qwen3.7-plus`, and/or the live cloud badge during an assessment.
+- *(optional — only with an Alibaba Cloud International account)* FC console showing the
+  `lumen-edge-backend` function + the HTTP trigger URL; `curl https://<fc-url>/api/edge/status`
+  returning `cloud: ok`; one assessment through the deployed URL, then the new
+  `encounters/<id>/record.json` object in the **OSS console**.
