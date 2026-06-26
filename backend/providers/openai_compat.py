@@ -207,7 +207,14 @@ async def stream_openai_compatible(
                     except json.JSONDecodeError:
                         continue
 
-                    choice = parsed.get("choices", [{}])[0]
+                    # DashScope (and other OpenAI-compatible servers) emit chunks
+                    # with an empty `choices` array — keep-alive frames and the
+                    # final usage-only frame. `.get("choices", [{}])` does NOT cover
+                    # that (the key is present but empty), so guard explicitly.
+                    choices = parsed.get("choices") or []
+                    if not choices:
+                        continue
+                    choice = choices[0]
                     delta = choice.get("delta", {})
 
                     # Some Qwen models surface reasoning in a separate field.
@@ -292,11 +299,14 @@ async def stream_openai_compatible(
                                 break
                             try:
                                 parsed = json.loads(data)
-                                delta = parsed.get("choices", [{}])[0].get("delta", {})
-                                if delta.get("content"):
-                                    yield {"type": "content", "text": delta["content"]}
                             except json.JSONDecodeError:
                                 continue
+                            choices = parsed.get("choices") or []
+                            if not choices:
+                                continue
+                            delta = choices[0].get("delta", {})
+                            if delta.get("content"):
+                                yield {"type": "content", "text": delta["content"]}
 
             yield {"type": "done"}
 
