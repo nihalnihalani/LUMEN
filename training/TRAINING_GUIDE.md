@@ -9,8 +9,7 @@ single **RTX 4070** (8–12 GB) using 4-bit QLoRA.
 pip install unsloth trl datasets pillow
 # (a CUDA-enabled torch matching your driver; Unsloth pulls the rest)
 ```
-Datasets are **reused from the original project** — nothing is copied. By
-default the scripts read `..\..\Program\training\*.jsonl` and the images in
+By default the scripts read `..\..\Program\training\*.jsonl` and the images in
 `..\..\Program\training\processed_vision_data\`. Override with
 `LUMEN_Q_DATA_DIR` / `LUMEN_Q_IMAGE_DIR` if you moved them. (Stored image paths
 are stale absolute paths; the loaders remap by basename automatically.)
