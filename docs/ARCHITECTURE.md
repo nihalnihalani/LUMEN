@@ -66,14 +66,6 @@ cloud/local badge.
 - **Impact** — the LoRA makes the offline path clinically trustworthy, so the
   system works where the network doesn't — exactly where these babies are.
 
-## Mobile — the same EdgeAgent on a phone
-A phone is the canonical EdgeAgent device. `mobile/` wraps the web UI as a
-Capacitor Android app pointing at the Alibaba Cloud backend (cloud path), with an
-on-device **Qwen3-VL-4B + LUMEN-Q LoRA** fallback via llama.cpp `mtmd` (the same
-bridge approach as the original LUMEN Mobile, since llama.cpp supports Qwen3-VL)
-or **Alibaba MNN**. Same failover, same offline queue, on the device a CHW
-already carries. See `mobile/README.md`.
-
 ## Key code
 - Providers & router: `backend/providers/{base,cloud_qwen,local_qwen,router,openai_compat}.py`
 - Orchestrator & agents: `backend/agents/{orchestrator,specialists,qwen_agent_runtime}.py`
