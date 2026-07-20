@@ -30,7 +30,7 @@ the device, and offline encounters sync to Alibaba Cloud OSS on reconnect.
   danger signs; injected into the assessment.
 - **Alert-triage** — RED/YELLOW encounters escalate to a supervisor queue with
   human-in-the-loop sign-off.
-- **LUMEN-Q LoRA** — Qwen3-VL-4B fine-tuned (QLoRA, RTX 4070) so the offline path
+- **LUMEN-Q LoRA** — Qwen3-VL-4B fine-tuned (QLoRA) so the offline path
   matches the cloud on neonatal imagery.
 - **Mobile** — the same edge↔cloud app on a phone (the canonical EdgeAgent
   device): a native android app with on-device Qwen3-VL-4B via
