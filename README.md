@@ -33,7 +33,7 @@ the device, and offline encounters sync to Alibaba Cloud OSS on reconnect.
 - **LUMEN-Q LoRA** — Qwen3-VL-4B fine-tuned (QLoRA, RTX 4070) so the offline path
   matches the cloud on neonatal imagery.
 - **Mobile** — the same edge↔cloud app on a phone (the canonical EdgeAgent
-  device): a Capacitor shell over the web UI + on-device Qwen3-VL-4B via
+  device): a native android app with on-device Qwen3-VL-4B via
   llama.cpp `mtmd` / Alibaba MNN. See [`mobile/README.md`](mobile/README.md).
 
 ## Quick start
