@@ -74,12 +74,3 @@ and APIs**, plus a short recording. Use:
    AccessKey to run against a live bucket)*
 3. **`deploy/s.yaml` + `deploy/Dockerfile`** — the Function Compute deployment
    (image verified to build + run).
-
-**Recording checklist:**
-- *(achievable with the Qwen Cloud key — primary proof)* Show the app served by Qwen
-  Cloud: `cd backend && python selftest_router.py --chat` printing
-  `serving via: cloud / qwen3.7-plus`, and/or the live cloud badge during an assessment.
-- *(optional — only with an Alibaba Cloud International account)* FC console showing the
-  `lumen-edge-backend` function + the HTTP trigger URL; `curl https://<fc-url>/api/edge/status`
-  returning `cloud: ok`; one assessment through the deployed URL, then the new
-  `encounters/<id>/record.json` object in the **OSS console**.
