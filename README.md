@@ -34,7 +34,7 @@ the device, and offline encounters sync to Alibaba Cloud OSS on reconnect.
   matches the cloud on neonatal imagery.
 - **Mobile** — the same edge↔cloud app on a phone (the canonical EdgeAgent
   device): a native android app with on-device Qwen3-VL-4B via
-  llama.cpp `mtmd` / Alibaba MNN. See [`mobile/README.md`](mobile/README.md).
+  llama.cpp `mtmd` / Alibaba MNN. See the mobile repo.
 
 ## Quick start
 ```powershell
